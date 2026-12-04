@@ -92,7 +92,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 .dish{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid rgba(244,238,227,.15)}
 .dish span:first-child{font-family:'Playfair Display',serif;font-size:24px}.dish span:last-child{font-size:13px;color:#D9D5A6;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid button{border:0;padding:0;height:150px;text-align:left}.grid button:first-child{grid-column:span 2;height:220px}
+.grid button{border:0;padding:0;height:150px;text-align:left;border-radius:6px;overflow:hidden}.grid button.on{outline:2px solid var(--cream);outline-offset:2px}
 .big{height:320px;margin-bottom:12px;padding:0;background:#2A0C13;border-radius:6px;overflow:hidden}
 .stats{display:flex;gap:36px;margin-top:20px}.stats b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:40px}.stats span{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 blockquote{margin:24px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(32px,3vw,44px);line-height:1.15}
@@ -163,7 +163,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
   <button class="x" aria-label="Close">×</button>
   <div class="kick">The photo platter</div>
   <h2>From our events.</h2>
-  <div class="big"><img id="bigph" data-pic="buffet" data-w="1080"></div>
+  <div class="big"><img id="bigph" data-pic="cover" data-w="1080"></div>
   <div class="grid" id="thumbs"></div>
   <p style="margin-top:18px"><a href="https://www.instagram.com/eleganteats.catering/" style="color:var(--cream)">More on Instagram — @eleganteats.catering →</a></p>
 </section>
@@ -238,9 +238,9 @@ const optimize = /^https?:/.test(location.protocol) && !/claude|localhost|127\.0
 window.picURL = (k, w) => optimize ? '/_vercel/image?url=' + encodeURIComponent(OLD + PICS[k][0]) + '&w=' + w + '&q=75' : OLD + PICS[k][0];
 function setPic(img){ const k = img.dataset.pic; if (!PICS[k]) return; img.dataset.f = ''; img.onerror = () => { if (!img.dataset.f){ img.dataset.f = '1'; img.src = OLD + PICS[k][0]; } };
   if (!img.getAttribute('alt')) img.alt = PICS[k][1]; img.decoding = 'async'; if (!img.closest('#intro')) img.loading = 'lazy'; img.src = picURL(k, +img.dataset.w || 1080); }
-const gal = ['buffet','live','finger','setup','event','burgers','cover','team'];
-$('#thumbs').innerHTML = gal.map(k => `<button data-k="${k}" aria-label="Show photo: ${PICS[k][1]}"><img data-pic="${k}" data-w="640" alt=""></button>`).join('');
-$$('#thumbs button').forEach(b => b.onclick = () => { const big = $('#bigph'); big.dataset.pic = b.dataset.k; big.removeAttribute('alt'); setPic(big); });
+const gal = ['cover','buffet','live','finger','setup','event','burgers','team'];
+$('#thumbs').innerHTML = gal.map(k => `<button data-k="${k}" class="${k === 'cover' ? 'on' : ''}" aria-label="Show photo: ${PICS[k][1]}"><img data-pic="${k}" data-w="640" alt=""></button>`).join('');
+$$('#thumbs button').forEach(b => b.onclick = () => { $$('#thumbs button').forEach(x => x.classList.toggle('on', x === b)); const big = $('#bigph'); big.dataset.pic = b.dataset.k; big.removeAttribute('alt'); setPic(big); });
 $$('img[data-pic]').forEach(setPic);
 
 /* quote form */
