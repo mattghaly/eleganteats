@@ -1,0 +1,8 @@
+{
+  "images": {
+    "sizes": [640, 1080, 1920],
+    "remotePatterns": [{ "protocol": "https", "hostname": "eleganteats-rho.vercel.app" }],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400
+  }
+}
