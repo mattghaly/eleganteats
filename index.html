@@ -475,7 +475,7 @@ $('#tagain').onclick = () => { $('#tq').hidden = false; $('#tthx').hidden = true
 /* desktop guest panel */
 window.showGuest = i => { const g = G[i]; $('#gname').textContent = g[0]; $('#gstory').textContent = g[1]; $('#gmeta').textContent = g[2];
   $('#glist').innerHTML = G.map((x, k) => `<button class="gbtn${k === i ? ' on' : ''}" data-g="${k}">${x[0]}</button>`).join('');
-  $$('#glist .gbtn').forEach(b => b.onclick = () => window.focusOn ? window.focusOn('g' + b.dataset.g) : window.showGuest(+b.dataset.g)); };
+  $$('#glist .gbtn').forEach(b => b.onclick = () => window.showGuest(+b.dataset.g)); };
 /* bill: open the 3D table */
 $('#tm3d').onclick = () => $('#try3d').click();
 }
@@ -505,7 +505,7 @@ function closePanels(){ document.body.classList.remove('po'); $$('.panel').forEa
 $$('.panel .x').forEach(b => b.onclick = () => window.goHome ? window.goHome() : closePanels());
 $$('[data-go]').forEach(b => b.onclick = () => {
   if (mobile()) { const C = {services:'c2', menu:'c4', gallery:'c4', about:'c1', guests:'c3', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'c1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
-  const k = b.dataset.go === 'guests' ? 'g4' : b.dataset.go; window.focusOn ? window.focusOn(k) : (k[0] === 'g' ? (window.showGuest(4), openPanel('guest')) : openPanel(k));
+  if (b.dataset.go === 'guests'){ if (window.goHome) window.goHome(); window.showGuest(4); openPanel('guest'); return; } window.focusOn ? window.focusOn(b.dataset.go) : openPanel(b.dataset.go);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && current && window.goHome) window.goHome(); });
 
@@ -639,20 +639,6 @@ piece('quote', 'Get a quote — your place card', 0, 1.35, g => {
   [-1, 1].forEach(s => { const leaf = new T.Mesh(new T.PlaneGeometry(.8, .34), new T.MeshStandardMaterial(s > 0 ? {map:qt, roughness:.6} : {color:0xF4EEE3, roughness:.6})); leaf.position.set(0, .155, s*.07); leaf.rotation.x = s > 0 ? -.42 : .42 + Math.PI; leaf.castShadow = true; g.add(leaf); });
 });
 
-/* guests: a place card for each client along the back of the table */
-function guestTex(name){ return tex(512, 220, (x, w, h) => { x.fillStyle = '#F4EEE3'; x.fillRect(0,0,w,h); x.strokeStyle = 'rgba(110,30,46,.45)'; x.lineWidth = 2; x.strokeRect(14,14,w-28,h-28);
-  x.fillStyle = '#6E1E2E'; x.textAlign = 'center'; x.font = '500 20px Jost, sans-serif'; x.fillText('RESERVED FOR', w/2, 78);
-  let f = 58; do { x.font = '400 ' + f + 'px "Playfair Display", serif'; f -= 2; } while (x.measureText(name).width > 440 && f > 24); x.fillStyle = '#2A0A12'; x.fillText(name, w/2, 150); }); }
-(window.GUESTS || []).forEach(([name], i) => {
-  piece('g' + i, name + ' — our guest', -3 + i, -1.52, g => {
-    const front = new T.Mesh(new T.PlaneGeometry(.56, .24), new T.MeshStandardMaterial({map:guestTex(name), roughness:.6}));
-    front.position.set(0, .105, .045); front.rotation.x = -.38; front.castShadow = true;
-    const back = new T.Mesh(new T.PlaneGeometry(.56, .24), new T.MeshStandardMaterial({color:0xF4EEE3, roughness:.6}));
-    back.position.set(0, .105, -.045); back.rotation.x = .38 + Math.PI; back.castShadow = true;
-    g.add(front, back);
-  });
-});
-
 /* candles */
 const flames = [];
 [[-1.2,-.55],[1.2,-.55],[-1.2,.75],[1.2,.75]].forEach(([x,z]) => {
@@ -675,7 +661,7 @@ window.setSeats = n => { const show = Math.max(2, Math.round(n / 1000 * settings
 const ray = new T.Raycaster(), mouse = new T.Vector2(-9, -9), tip = $('#tip'); let hovered = null, focused = null, mx = 0, my = 0;
 renderer.domElement.addEventListener('pointermove', e => { mouse.set(e.clientX/W()*2-1, -(e.clientY/H())*2+1); mx = mouse.x; my = mouse.y; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; });
 renderer.domElement.addEventListener('pointerleave', () => mouse.set(-9, -9));
-const STOPS = ['about','menu','g1','services','g4','quote','contact','gallery','g6','reviews']; let stopIdx = 2, down = null, swiped = false;
+const STOPS = ['about','menu','services','quote','contact','gallery','reviews']; let stopIdx = 2, down = null, swiped = false;
 function goStop(i, dur){ stopIdx = (i + STOPS.length) % STOPS.length; const k = STOPS[stopIdx], p = items[k].position;
   $('#rlabel').textContent = items[k].userData.label.split(' —')[0];
   Object.keys(items).forEach(n => gsap.to(items[n].position, {y: n === k ? .08 : 0, duration:.5}));
