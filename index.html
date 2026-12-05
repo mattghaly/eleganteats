@@ -63,7 +63,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
   <img src="logo.png" alt="Elegant Eats Catering">
-  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Simple view</button><button class="cta" data-go="quote">Get a quote</button></span>
+  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Tasting menu</button><button class="cta" data-go="quote">Get a quote</button></span>
 </header>
 <div class="rail" id="rail"><button id="rp" aria-label="Previous dish">‹</button><button id="ropen" class="ropen"><span id="rlabel">Services</span><small>Tap to open</small></button><button id="rn" aria-label="Next dish">›</button></div>
 <div class="hint" id="hint"><p>Pull up a chair.</p><small>Hover a dish, click or tap to open it</small></div>
@@ -134,6 +134,190 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 }
 </style>
 <section class="mhero"><img class="pic mbg" data-pic="cover" data-w="1080" alt=""><div class="mshade"></div><h1>Catering that makes the moment.</h1><p style="margin:0;color:var(--muted)">300+ happy clients · 15+ years · up to 1,000 guests</p><button class="try3d" id="try3d">View the 3D table</button></section>
+
+<style>
+/* phone: the tasting menu (courses you swipe up through) */
+#tm{display:none}
+@media (max-width:760px){
+  html:not(.f3d){scroll-snap-type:y mandatory}
+  html:not(.f3d) .mhero,html:not(.f3d) .panel{display:none}
+  html:not(.f3d) #tm{display:block}
+  html:not(.f3d) .top{position:fixed;padding:14px 16px;background:linear-gradient(180deg,rgba(13,3,6,.7),rgba(13,3,6,0))}
+  html:not(.f3d) .top img{height:26px}html:not(.f3d) .top .cta{padding:9px 15px;font-size:14px}
+}
+.course{position:relative;height:100vh;height:100svh;scroll-snap-align:start;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.course .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 16s ease-in-out infinite alternate}
+.course .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,3,6,.55) 0%,rgba(13,3,6,0) 24%,rgba(13,3,6,0) 40%,rgba(13,3,6,.96) 76%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-2%)}}
+.cbody{margin-top:auto;padding:0 44px 92px 24px;display:flex;flex-direction:column;gap:12px}
+.ck{margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#D9D5A6}
+.course h2{margin:0;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(34px,10vw,44px);line-height:1.04}
+.course p.d{margin:0;font-size:16px;line-height:1.55;color:var(--muted);font-weight:300}
+.stats{display:flex;gap:26px;margin-top:6px}.stats b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:30px;line-height:1}.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.next{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.crail{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:9px;z-index:5}
+.crail i{display:block;width:4px;height:4px;border-radius:4px;background:rgba(244,238,227,.45);transition:height .4s,background .4s}.crail i.on{height:24px;background:var(--cream)}
+@media (max-width:760px){html:not(.f3d) .crail{display:flex}}
+.btnc{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:40px;background:var(--cream);color:var(--wine);border:0;font:inherit;font-weight:500;text-decoration:none}
+.btno{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:40px;border:1px solid rgba(244,238,227,.55);background:transparent;color:var(--cream);font:inherit;text-decoration:none}
+.rnd{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,238,227,.5);background:transparent;color:var(--cream);font-size:22px;line-height:1}.rnd.f{background:var(--cream);color:var(--wine);border:0}
+/* cloche */
+#c0{background:var(--wine);align-items:center}
+#c0 .lg{width:min(250px,64vw);margin-top:16vh}
+.cl{position:relative;width:300px;height:250px;margin-top:6vh}
+.cl .gl{position:absolute;left:20px;right:20px;top:120px;height:110px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,214,160,.55),rgba(255,214,160,0) 70%);opacity:0;animation:glow 4s ease-in-out infinite alternate}
+.cl .pl{position:absolute;left:0;right:0;top:186px;height:26px;border-radius:50%;background:#E9E3D8;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cl .dome{position:absolute;left:20px;top:52px;width:260px;display:flex;flex-direction:column;align-items:center;animation:lift 4s cubic-bezier(.6,0,.2,1) infinite alternate}
+.cl .knob{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9b2a6 60%,#6f6a63);margin-bottom:-4px}
+.cl .shell{width:260px;height:140px;border-radius:130px 130px 8px 8px;background:radial-gradient(ellipse at 35% 25%,#fff 0%,#d9d4ca 18%,#8d8880 55%,#4b4743 100%);box-shadow:inset 0 -6px 0 #b8b2a8,0 20px 40px rgba(0,0,0,.5)}
+@keyframes lift{0%,20%{transform:translateY(0)}60%,100%{transform:translateY(-120px) rotate(-4deg)}}
+@keyframes glow{0%,20%{opacity:0}60%,100%{opacity:1}}
+.begin{margin-top:auto;margin-bottom:60px;background:none;border:0;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:48px;animation:nudge 1.8s ease-in-out infinite}
+.begin em{font-family:'Playfair Display',serif;font-size:22px}.begin small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* sideways carousels */
+.hs{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;z-index:-2}.hs::-webkit-scrollbar{display:none}
+.hs>div{flex:0 0 100%;position:relative;scroll-snap-align:start;overflow:hidden}
+.hs>div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.dots{display:flex;gap:6px}.dots i{display:block;height:4px;width:8px;border-radius:4px;background:rgba(244,238,227,.4);transition:width .3s}.dots i.on{width:26px;background:var(--cream)}
+.row{display:flex;align-items:center;gap:10px}
+/* guests: place cards */
+#c3{background:var(--wine)}
+#c3 .table{position:absolute;left:-30%;right:-30%;top:56%;bottom:-10%;border-radius:50% 50% 0 0;background:#160509;z-index:-1}
+#c3 .hdr{padding:96px 44px 0 24px;display:flex;flex-direction:column;gap:10px}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px calc(50% - 135px) 30px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.pc{flex:0 0 270px;height:180px;scroll-snap-align:center;perspective:900px;background:none;border:0;padding:0;color:var(--wine)}
+.pc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.pc.flip .in{transform:rotateY(180deg)}
+.pc .fa{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;background:var(--cream);box-shadow:0 22px 44px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px;text-align:center}
+.pc .fa::after{content:"";position:absolute;inset:10px;border:1px solid rgba(110,30,46,.35);border-radius:3px;pointer-events:none}
+.pc .bk{transform:rotateY(180deg);align-items:flex-start;text-align:left}
+.pc small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6E1E2E}.pc b{font-family:'Playfair Display',serif;font-weight:400;font-size:26px;line-height:1.1}.pc q,.pc span{font-family:'Playfair Display',serif;font-size:18px;line-height:1.3}.pc i{font-style:normal;font-size:13px;color:#5A4A44}
+.gnames{margin:0 24px;text-align:center;font-size:13px;line-height:1.7;color:#CFC6B8}
+/* dessert */
+#c5{background:var(--deep);padding:70px 24px 20px;overflow-y:auto}
+#c5 form{display:flex;flex-direction:column;gap:11px}
+.pl2{display:flex;flex-wrap:wrap;gap:8px}.pl2 label{position:relative}.pl2 input{position:absolute;opacity:0}
+.pl2 span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid rgba(244,238,227,.45);font-size:15px}
+.pl2 input:checked+span{background:var(--cream);color:var(--wine);border-color:var(--cream)}.pl2 input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.gnum{font-family:'Playfair Display',serif;font-size:42px;line-height:1}
+.like{background:#2A0A12;border-radius:10px;padding:8px 12px;display:flex;gap:12px;align-items:center}.like img{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:none}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(244,238,227,.5);color:var(--cream);font:inherit;font-size:16px;padding:8px 0}
+/* bill */
+#c6{background:var(--wine);align-items:center;padding:84px 24px 24px}
+.folder{width:min(330px,100%);background:#1A0A07;border:1px solid #3a2215;border-radius:10px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.rcpt{background:var(--cream);color:var(--wine);border-radius:3px;padding:22px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.rcpt a,.rcpt .li{display:flex;gap:8px;align-items:center;min-height:30px;color:var(--wine);text-decoration:none;font-size:15px}.rcpt .dt{flex:1;border-bottom:1px dotted rgba(42,10,18,.35);margin-bottom:4px}
+.rcpt hr{border:0;border-top:1px dashed rgba(42,10,18,.35);margin:0;width:100%}
+</style>
+<nav class="crail" id="crail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></nav>
+<main id="tm">
+  <section class="course" id="c0" data-c="0" aria-label="Welcome">
+    <img class="lg" src="logo.png" alt="Elegant Eats Catering">
+    <div class="cl" aria-hidden="true"><div class="gl"></div><div class="pl"></div><div class="dome"><div class="knob"></div><div class="shell"></div></div></div>
+    <button class="begin" data-to="c1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><em>Lift to begin</em><small>Swipe up</small></button>
+  </section>
+
+  <section class="course" id="c1" data-c="1" aria-label="Amuse-bouche">
+    <img class="bg" data-pic="cover" data-w="1080" alt="">
+    <div class="shade"></div>
+    <div class="cbody">
+      <p class="ck">Course 1 · Amuse-bouche</p>
+      <h2>Catering that makes <em>the moment.</em></h2>
+      <div class="stats"><div><b>300+</b><span>Clients</span></div><div><b>15+</b><span>Years</span></div><div><b>1,000</b><span>Guests</span></div></div>
+    </div>
+    <p class="next">Next course · Starters</p>
+  </section>
+
+  <section class="course" id="c2" data-c="2" aria-label="Starters: our services">
+    <div class="hs" id="svcs">
+      <div><img data-pic="buffet" data-w="1080" alt=""></div>
+      <div><img data-pic="finger" data-w="1080" alt=""></div>
+      <div><img data-pic="live" data-w="1080" alt=""></div>
+    </div>
+    <div class="shade" style="pointer-events:none"></div>
+    <div class="cbody">
+      <p class="ck">Course 2 · Starters · <span id="sn">1</span> of 3</p>
+      <h2 id="st">Open Buffet</h2>
+      <p class="d" id="sd">A generous spread of hot and cold dishes, styled beautifully and served for groups of any size.</p>
+      <div class="row"><button class="btnc" data-to="c5">Add to my quote</button><span style="margin-left:auto;display:flex;gap:8px"><button class="rnd" id="sp" aria-label="Previous service">‹</button><button class="rnd f" id="sx" aria-label="Next service">›</button></span></div>
+      <div class="dots" id="sdots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <p class="next">Swipe sideways · up for the next course</p>
+  </section>
+
+  <section class="course" id="c3" data-c="3" aria-label="Tonight's guests: our clients">
+    <div class="table"></div>
+    <div class="hdr"><p class="ck">Course 3 · Tonight's guests</p><h2>Who has dined <em>with us.</em></h2><p class="d">Swipe the place cards. Tap one to turn it over.</p></div>
+    <div class="cards" id="cards"></div>
+    <p class="gnames">Niche Magazine · Redrock International · Safe · Zammit · El Adl Group · Cairo English School · Midar</p>
+    <p class="next">Next course · Main course</p>
+  </section>
+
+  <section class="course" id="c4" data-c="4" aria-label="Main course: our events">
+    <div class="hs" id="evs">
+      <div><img data-pic="event" data-w="1080" alt=""></div>
+      <div><img data-pic="buffet" data-w="1080" alt=""></div>
+      <div><img data-pic="setup" data-w="1080" alt=""></div>
+      <div><img data-pic="burgers" data-w="1080" alt=""></div>
+    </div>
+    <div class="shade" style="pointer-events:none"></div>
+    <div class="cbody">
+      <p class="ck">Course 4 · Main course</p>
+      <h2>From our <em>events.</em></h2>
+      <p class="d" id="evc">Breads and pastries laid out for a morning event.</p>
+      <div class="row"><div class="dots" id="edots"><i class="on"></i><i></i><i></i><i></i></div><a class="btno" style="margin-left:auto;min-height:44px;font-size:14px" href="https://www.instagram.com/eleganteats.catering/">More on Instagram</a></div>
+    </div>
+    <p class="next">Next course · Dessert</p>
+  </section>
+
+  <section class="course" id="c5" data-c="5" aria-label="Dessert: get a quote">
+    <form id="tq" novalidate>
+      <p class="ck">Course 5 · Dessert</p>
+      <h2 style="font-size:clamp(28px,8vw,34px)">Save room for dessert: <em>your event.</em></h2>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lab">What's the occasion?</span>
+        <div class="pl2" role="radiogroup" aria-label="Occasion">
+          <label><input type="radio" name="tev" value="0" checked><span>Corporate event</span></label>
+          <label><input type="radio" name="tev" value="1"><span>Wedding</span></label>
+          <label><input type="radio" name="tev" value="2"><span>Other occasion</span></label>
+        </div></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><label class="lab" for="tg">How many guests are joining you?</label><span class="gnum" id="tgo">150</span><input id="tg" type="range" min="10" max="1000" step="10" value="150" style="width:100%;height:32px;accent-color:#F4EEE3"></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lab">Which courses?</span>
+        <div class="pl2">
+          <label><input type="checkbox" name="tsv" value="Open Buffet" checked><span>Open Buffet</span></label>
+          <label><input type="checkbox" name="tsv" value="Finger Foods"><span>Finger Foods</span></label>
+          <label><input type="checkbox" name="tsv" value="Live Stations"><span>Live Stations</span></label>
+        </div></div>
+      <div class="like"><img id="tli" data-pic="buffet" data-w="640" alt=""><div><div class="lab" style="color:#D9D5A6">Events like yours</div><div id="tlt" style="font-size:15px">Corporate teams like Safe, Zammit and El Adl Group</div></div></div>
+      <div class="fl"><label class="lab">Name<input id="tn" autocomplete="name"></label><label class="lab">Phone<input id="tp" type="tel" autocomplete="tel"></label></div>
+      <p class="err" id="te" role="alert" style="margin:0"></p>
+      <button class="btnc" type="submit" style="min-height:54px;font-size:16px">Send my request</button>
+    </form>
+    <div id="tthx" hidden><div style="margin-top:18vh;display:flex;flex-direction:column;gap:14px"><h2>Thank you.</h2><p class="d" id="tthxt"></p><button class="btno" id="tagain" style="align-self:flex-start">Plan another event</button></div></div>
+  </section>
+
+  <section class="course" id="c6" data-c="6" aria-label="The bill: contact us">
+    <p class="ck" style="align-self:flex-start;margin-bottom:18px">Course 6 · The bill</p>
+    <div class="folder"><div class="rcpt">
+      <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:26px">The bill, please</div><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6E1E2E">Elegant Eats Catering</div></div>
+      <hr>
+      <a href="tel:+201206878458"><span>Phone</span><span class="dt"></span><span>0120 687 8458</span></a>
+      <a href="mailto:eleganteats@proton.me"><span>Email</span><span class="dt"></span><span>eleganteats@proton.me</span></a>
+      <a href="https://www.instagram.com/eleganteats.catering/"><span>Instagram</span><span class="dt"></span><span>@eleganteats.catering</span></a>
+      <div class="li"><span>Facebook</span><span class="dt"></span><span>Elegant Eats</span></div>
+      <hr>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase">Served</span><span style="font-family:'Playfair Display',serif;font-size:20px">300+ clients · 15+ years</span></div>
+      <p style="margin:0;text-align:center;font-family:'Playfair Display',serif;font-style:italic;color:#6E1E2E">Thank you for dining with us.</p>
+    </div></div>
+    <div style="display:flex;flex-direction:column;gap:10px;width:min(330px,100%);margin-top:24px">
+      <button class="btnc" data-to="c5" style="min-height:52px">Get a quote</button>
+      <button class="btno" id="tm3d">View the 3D table</button>
+    </div>
+    <p style="margin:auto 0 0;font-size:12px;color:#CFC6B8">© 2026 Elegant Eats Catering</p>
+  </section>
+</main>
+
 
 <section class="panel" id="p-services" aria-label="Services">
   <button class="x" aria-label="Close">×</button>
@@ -243,6 +427,45 @@ $('#thumbs').innerHTML = gal.map(k => `<button data-k="${k}" class="${k === 'cov
 $$('#thumbs button').forEach(b => b.onclick = () => { $$('#thumbs button').forEach(x => x.classList.toggle('on', x === b)); const big = $('#bigph'); big.dataset.pic = b.dataset.k; big.removeAttribute('alt'); setPic(big); });
 $$('img[data-pic]').forEach(setPic);
 
+/* ---------- phone: tasting menu ---------- */
+{
+const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior:'smooth'}); };
+$$('[data-to]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); go(b.dataset.to); }));
+/* course rail */
+const rail = $$('#crail i'); const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) rail.forEach((r, i) => r.classList.toggle('on', i === +en.target.dataset.c)); }), {threshold:.6});
+$$('.course').forEach(c => io.observe(c));
+/* sideways carousels */
+function carousel(box, dots, onChange){ const n = box.children.length; let cur = 0;
+  const set = i => { cur = i; $$(dots + ' i').forEach((d, k) => d.classList.toggle('on', k === i)); onChange && onChange(i); };
+  box.addEventListener('scroll', () => { const i = Math.round(box.scrollLeft / box.clientWidth); if (i !== cur) set(Math.max(0, Math.min(n - 1, i))); }, {passive:true});
+  return d => box.scrollTo({left: ((cur + d + n) % n) * box.clientWidth, behavior:'smooth'}); }
+const SV = [['Open Buffet','A generous spread of hot and cold dishes, styled beautifully and served for groups of any size.'],['Finger Foods','Bite-sized canapés and appetizers, made for mingling, networking and celebrating.'],['Live Stations','Chefs cooking fresh in front of your guests — theatre and flavour in one.']];
+const moveS = carousel($('#svcs'), '#sdots', i => { $('#sn').textContent = i + 1; $('#st').textContent = SV[i][0]; $('#sd').textContent = SV[i][1]; });
+$('#sp').onclick = () => moveS(-1); $('#sx').onclick = () => moveS(1);
+const EV = ['Breads and pastries laid out for a morning event.','An open buffet line at an evening event.','Grilled steak with rosemary, from our studio kitchen.','Beef sliders, made to be eaten standing up.'];
+carousel($('#evs'), '#edots', i => $('#evc').textContent = EV[i]);
+/* guests: place cards */
+const G = [['Niche Magazine','Event story coming soon.',''],['Redrock International','Event story coming soon.',''],['Safe','A corporate team gathering with open buffet tables.','Open Buffet'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder'],['Cairo English School','Event story coming soon.',''],['Midar','Event story coming soon.','']];
+$('#cards').innerHTML = G.map(([n, b, m]) => `<button class="pc" aria-label="${n}: turn over the place card"><div class="in"><div class="fa"><small>Reserved for</small><b>${n}</b></div><div class="fa bk"><small>What we served</small><span>${b}</span><i>${m}</i></div></div></button>`).join('');
+$$('#cards .pc').forEach(c => c.onclick = () => c.classList.toggle('flip'));
+const cards = $('#cards'); requestAnimationFrame(() => { const c = cards.children[4]; if (c) cards.scrollLeft = c.offsetLeft - (cards.clientWidth - c.clientWidth) / 2; });
+/* dessert: quote */
+const LIKE = [['buffet','Corporate teams like Safe, Zammit and El Adl Group'],['cover','Celebrations, from proposals to weddings'],['event','Birthdays, gatherings and private dinners']];
+$('#tg').oninput = () => $('#tgo').textContent = $('#tg').value;
+$$('input[name=tev]').forEach(r => r.onchange = () => { const l = LIKE[+r.value]; $('#tlt').textContent = l[1]; const im = $('#tli'); im.dataset.pic = l[0]; im.removeAttribute('alt'); setPic(im); });
+$('#tq').onsubmit = e => { e.preventDefault(); const sv = $$('input[name=tsv]:checked').map(i => i.value); let m = '';
+  if (!$('#tn').value.trim()) m = 'Please add your name.'; else if ($('#tp').value.replace(/\D/g, '').length < 8) m = 'Please add a phone number we can reach.'; else if (!sv.length) m = 'Choose at least one course.';
+  $('#te').textContent = m; if (m) return;
+  const ev = ['Corporate event','Wedding','Other occasion'][+$('input[name=tev]:checked').value];
+  $('#tthxt').textContent = `${ev} for ${$('#tg').value} guests, with ${sv.join(', ')}. Fady's team will call you within 24 hours.`;
+  $('#tq').hidden = true; $('#tthx').hidden = false; };
+['#tn','#tp'].forEach(s => $(s).oninput = () => $('#te').textContent = '');
+$('#tagain').onclick = () => { $('#tq').hidden = false; $('#tthx').hidden = true; };
+/* bill: open the 3D table */
+$('#tm3d').onclick = () => $('#try3d').click();
+}
+
+
 /* quote form */
 const g = $('#guests');
 g.oninput = () => { $('#gout').textContent = g.value; if (window.setSeats) window.setSeats(+g.value); };
@@ -266,7 +489,7 @@ function openPanel(k){ document.body.classList.add('po'); $$('.panel').forEach(p
 function closePanels(){ document.body.classList.remove('po'); $$('.panel').forEach(p => p.classList.remove('open')); $$('.dock button').forEach(b => b.classList.remove('on')); current = null; }
 $$('.panel .x').forEach(b => b.onclick = () => window.goHome ? window.goHome() : closePanels());
 $$('[data-go]').forEach(b => b.onclick = () => {
-  if (mobile()) { $('#p-' + b.dataset.go).scrollIntoView({behavior:'smooth'}); return; }
+  if (mobile()) { const C = {services:'c2', menu:'c4', gallery:'c4', about:'c1', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'c1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
   window.focusOn ? window.focusOn(b.dataset.go) : openPanel(b.dataset.go);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && current && window.goHome) window.goHome(); });
@@ -274,7 +497,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && current && window.g
 /* small storage helpers: may be unavailable */
 const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
 const root = document.documentElement, narrow = matchMedia('(max-width:760px)').matches;
-if (narrow && window.THREE && !store.get('ee-simple')) root.classList.add('f3d');
+/* phones open on the tasting menu; the 3D table is one tap away */
 
 /* intro: EE -> letters slide into the logo -> cover lifts. First visit only; tap to skip */
 const intro = $('#intro'); let introDone = false, sceneReady = false, built = false, timers = [];
