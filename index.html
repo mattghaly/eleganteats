@@ -46,19 +46,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0;pointer-events:none}
 #intro{position:fixed;inset:0;z-index:20;background:var(--wine);display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
 #intro .mark{position:relative;width:min(560px,80vw);aspect-ratio:1400/471}
-#intro .lg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.985);transition:opacity 1s ease,transform 1.4s ease}
-#intro .e{position:absolute;top:39.6%;font-family:'Playfair Display',serif;line-height:1;opacity:0;transition:left 1.5s cubic-bezier(.65,0,.25,1),transform 1.5s cubic-bezier(.65,0,.25,1),opacity .9s ease}
-#intro .e1{left:39%;font-size:calc(min(560px,80vw)*.211);transform:translate(-50%,-50%) scale(1.5)}
-#intro .e2{left:61%;font-size:calc(min(560px,80vw)*.2837);transform:translate(-50%,-50%) scale(1.115)}
-#intro.s1 .e{opacity:1}
-#intro.s2 .e1{left:6.57%;transform:translate(-50%,-50%) scaleX(.6)}#intro.s2 .e2{left:69.9%;transform:translate(-50%,-50%) scaleX(.46)}
-#intro.s3 .e{opacity:0}#intro.s3 .lg{opacity:1;transform:none}
+#intro .lg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1)}
+#intro .pc{position:absolute;overflow:hidden;opacity:0;will-change:transform,opacity;transition:transform 1.7s cubic-bezier(.65,0,.35,1),opacity 1.1s ease}
+#intro .pc img{position:absolute;display:block}
+#intro .p1{left:2.57%;top:16.56%;width:8.07%;height:46.07%;transform:translateX(439%) scale(2.08)}
+#intro .p1 img{width:1239%;left:-31.8%;top:-35.9%}
+#intro .p2{left:65.79%;top:8.92%;width:8.29%;height:61.36%;transform:translateX(-125%) scale(1.5)}
+#intro .p2 img{width:1206%;left:-793.6%;top:-14.5%}
+#intro.s1 .pc{opacity:1}
+#intro.s2 .pc{transform:none}
+#intro.s3 .lg{opacity:1}
 #intro .ld{position:absolute;bottom:40px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .6s}
 #intro.wait .ld{opacity:1}
 #intro.up{transform:translateY(-100%)}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 75% 70% at 50% 58%,transparent 50%,rgba(0,0,0,.6) 100%)}
 </style>
-<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><span class="e e1" aria-hidden="true">E</span><span class="e e2" aria-hidden="true">E</span></div><p class="ld">Setting the table…</p></div>
+<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><div class="pc p1" aria-hidden="true"><img src="logo.png" alt=""></div><div class="pc p2" aria-hidden="true"><img src="logo.png" alt=""></div></div><p class="ld">Setting the table…</p></div>
 <div id="vig" aria-hidden="true"></div>
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
@@ -522,14 +525,14 @@ function build(){ if (built || !want3D()) return; built = true; document.fonts.r
 function liftIntro(){ if (!introDone || !intro.isConnected) return; if (want3D() && !sceneReady){ intro.classList.add('wait'); return; }
   intro.classList.remove('wait'); intro.classList.add('up'); setTimeout(() => intro.remove(), 1400); if (window.startCam) window.startCam(); }
 window.introReady = () => { sceneReady = true; liftIntro(); };
-function finishIntro(){ timers.forEach(clearTimeout); intro.classList.add('s1', 's2', 's3'); store.set('ee-intro', '1'); introDone = true; build(); setTimeout(liftIntro, 300); }
-if (reduce || store.get('ee-intro')){ intro.classList.add('s2', 's3'); introDone = true; build(); setTimeout(liftIntro, 600); }
+function finishIntro(){ timers.forEach(clearTimeout); intro.classList.add('s1', 's2', 's3'); introDone = true; build(); setTimeout(liftIntro, 300); }
+if (reduce){ intro.classList.add('s2', 's3'); introDone = true; build(); setTimeout(liftIntro, 600); }
 else {
   requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add('s1')));
-  timers.push(setTimeout(() => intro.classList.add('s2'), 1100));
+  timers.push(setTimeout(() => intro.classList.add('s2'), 1300));
   timers.push(setTimeout(() => intro.classList.add('s3'), 2700));
-  timers.push(setTimeout(build, 3750));
-  timers.push(setTimeout(() => { store.set('ee-intro', '1'); introDone = true; liftIntro(); }, 3900));
+  timers.push(setTimeout(build, 4200));
+  timers.push(setTimeout(() => { introDone = true; liftIntro(); }, 4400));
 }
 intro.addEventListener('click', finishIntro);
 
