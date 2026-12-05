@@ -69,7 +69,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 <div class="hint" id="hint"><p>Pull up a chair.</p><small>Hover a dish, click or tap to open it</small></div>
 <div class="tip" id="tip"></div>
 <nav class="dock" id="dock" aria-label="Sections">
-  <button data-go="services">Services</button><button data-go="menu">Menu</button><button data-go="gallery">Gallery</button><button data-go="about">About</button><button data-go="reviews">Reviews</button><button data-go="contact">Contact</button><button data-go="quote">Get a quote</button>
+  <button data-go="services">Services</button><button data-go="menu">Menu</button><button data-go="gallery">Gallery</button><button data-go="about">About</button><button data-go="guests">Our guests</button><button data-go="reviews">Reviews</button><button data-go="contact">Contact</button><button data-go="quote">Get a quote</button>
 </nav>
 
 <style>
@@ -96,6 +96,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 .big{height:320px;margin-bottom:12px;padding:0;background:#2A0C13;border-radius:6px;overflow:hidden}
 .stats{display:flex;gap:36px;margin-top:20px}.stats b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:40px}.stats span{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 blockquote{margin:24px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(32px,3vw,44px);line-height:1.15}
+.gbtn{min-height:44px;padding:0 16px;border-radius:30px;border:1px solid rgba(244,238,227,.4);background:transparent;font-size:15px}.gbtn.on{background:var(--cream);color:var(--bur);border-color:var(--cream)}
 .contact a,.contact span{display:block;font-size:22px;color:var(--cream);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(244,238,227,.15)}
 .contact small{display:block;font-size:13px;color:#D9D5A6;letter-spacing:.14em;text-transform:uppercase}
 form{display:grid;gap:22px;margin-top:10px}
@@ -361,6 +362,16 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
   <div class="stats"><div><b>300+</b><span>Clients</span></div><div><b>15+</b><span>Years</span></div><div><b>1,000</b><span>Guests per event</span></div></div>
 </section>
 
+<section class="panel" id="p-guest" aria-label="Our guests">
+  <button class="x" aria-label="Close">×</button>
+  <div class="kick">Tonight's guests</div>
+  <h2 id="gname">Our guests</h2>
+  <p id="gstory" style="font-family:'Playfair Display',serif;font-size:22px;line-height:1.35;color:var(--cream)"></p>
+  <p id="gmeta"></p>
+  <div class="kick" style="margin-top:26px">Everyone at our table</div>
+  <div id="glist" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+</section>
+
 <section class="panel" id="p-reviews" aria-label="Reviews">
   <button class="x" aria-label="Close">×</button>
   <div class="kick">A toast from our clients</div>
@@ -445,7 +456,7 @@ $('#sp').onclick = () => moveS(-1); $('#sx').onclick = () => moveS(1);
 const EV = ['Breads and pastries laid out for a morning event.','An open buffet line at an evening event.','Grilled steak with rosemary, from our studio kitchen.','Beef sliders, made to be eaten standing up.'];
 carousel($('#evs'), '#edots', i => $('#evc').textContent = EV[i]);
 /* guests: place cards */
-const G = [['Niche Magazine','Event story coming soon.',''],['Redrock International','Event story coming soon.',''],['Safe','A corporate team gathering with open buffet tables.','Open Buffet'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder'],['Cairo English School','Event story coming soon.',''],['Midar','Event story coming soon.','']];
+const G = window.GUESTS = [['Niche Magazine','Event story coming soon.',''],['Redrock International','Event story coming soon.',''],['Safe','A corporate team gathering with open buffet tables.','Open Buffet'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder'],['Cairo English School','Event story coming soon.',''],['Midar','Event story coming soon.','']];
 $('#cards').innerHTML = G.map(([n, b, m]) => `<button class="pc" aria-label="${n}: turn over the place card"><div class="in"><div class="fa"><small>Reserved for</small><b>${n}</b></div><div class="fa bk"><small>What we served</small><span>${b}</span><i>${m}</i></div></div></button>`).join('');
 $$('#cards .pc').forEach(c => c.onclick = () => c.classList.toggle('flip'));
 const cards = $('#cards'); requestAnimationFrame(() => { const c = cards.children[4]; if (c) cards.scrollLeft = c.offsetLeft - (cards.clientWidth - c.clientWidth) / 2; });
@@ -461,6 +472,10 @@ $('#tq').onsubmit = e => { e.preventDefault(); const sv = $$('input[name=tsv]:ch
   $('#tq').hidden = true; $('#tthx').hidden = false; };
 ['#tn','#tp'].forEach(s => $(s).oninput = () => $('#te').textContent = '');
 $('#tagain').onclick = () => { $('#tq').hidden = false; $('#tthx').hidden = true; };
+/* desktop guest panel */
+window.showGuest = i => { const g = G[i]; $('#gname').textContent = g[0]; $('#gstory').textContent = g[1]; $('#gmeta').textContent = g[2];
+  $('#glist').innerHTML = G.map((x, k) => `<button class="gbtn${k === i ? ' on' : ''}" data-g="${k}">${x[0]}</button>`).join('');
+  $$('#glist .gbtn').forEach(b => b.onclick = () => window.focusOn ? window.focusOn('g' + b.dataset.g) : window.showGuest(+b.dataset.g)); };
 /* bill: open the 3D table */
 $('#tm3d').onclick = () => $('#try3d').click();
 }
@@ -489,8 +504,8 @@ function openPanel(k){ document.body.classList.add('po'); $$('.panel').forEach(p
 function closePanels(){ document.body.classList.remove('po'); $$('.panel').forEach(p => p.classList.remove('open')); $$('.dock button').forEach(b => b.classList.remove('on')); current = null; }
 $$('.panel .x').forEach(b => b.onclick = () => window.goHome ? window.goHome() : closePanels());
 $$('[data-go]').forEach(b => b.onclick = () => {
-  if (mobile()) { const C = {services:'c2', menu:'c4', gallery:'c4', about:'c1', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'c1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
-  window.focusOn ? window.focusOn(b.dataset.go) : openPanel(b.dataset.go);
+  if (mobile()) { const C = {services:'c2', menu:'c4', gallery:'c4', about:'c1', guests:'c3', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'c1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
+  const k = b.dataset.go === 'guests' ? 'g4' : b.dataset.go; window.focusOn ? window.focusOn(k) : (k[0] === 'g' ? (window.showGuest(4), openPanel('guest')) : openPanel(k));
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && current && window.goHome) window.goHome(); });
 
@@ -624,6 +639,20 @@ piece('quote', 'Get a quote — your place card', 0, 1.35, g => {
   [-1, 1].forEach(s => { const leaf = new T.Mesh(new T.PlaneGeometry(.8, .34), new T.MeshStandardMaterial(s > 0 ? {map:qt, roughness:.6} : {color:0xF4EEE3, roughness:.6})); leaf.position.set(0, .155, s*.07); leaf.rotation.x = s > 0 ? -.42 : .42 + Math.PI; leaf.castShadow = true; g.add(leaf); });
 });
 
+/* guests: a place card for each client along the back of the table */
+function guestTex(name){ return tex(512, 220, (x, w, h) => { x.fillStyle = '#F4EEE3'; x.fillRect(0,0,w,h); x.strokeStyle = 'rgba(110,30,46,.45)'; x.lineWidth = 2; x.strokeRect(14,14,w-28,h-28);
+  x.fillStyle = '#6E1E2E'; x.textAlign = 'center'; x.font = '500 20px Jost, sans-serif'; x.fillText('RESERVED FOR', w/2, 78);
+  let f = 58; do { x.font = '400 ' + f + 'px "Playfair Display", serif'; f -= 2; } while (x.measureText(name).width > 440 && f > 24); x.fillStyle = '#2A0A12'; x.fillText(name, w/2, 150); }); }
+(window.GUESTS || []).forEach(([name], i) => {
+  piece('g' + i, name + ' — our guest', -3 + i, -1.52, g => {
+    const front = new T.Mesh(new T.PlaneGeometry(.56, .24), new T.MeshStandardMaterial({map:guestTex(name), roughness:.6}));
+    front.position.set(0, .105, .045); front.rotation.x = -.38; front.castShadow = true;
+    const back = new T.Mesh(new T.PlaneGeometry(.56, .24), new T.MeshStandardMaterial({color:0xF4EEE3, roughness:.6}));
+    back.position.set(0, .105, -.045); back.rotation.x = .38 + Math.PI; back.castShadow = true;
+    g.add(front, back);
+  });
+});
+
 /* candles */
 const flames = [];
 [[-1.2,-.55],[1.2,-.55],[-1.2,.75],[1.2,.75]].forEach(([x,z]) => {
@@ -646,7 +675,7 @@ window.setSeats = n => { const show = Math.max(2, Math.round(n / 1000 * settings
 const ray = new T.Raycaster(), mouse = new T.Vector2(-9, -9), tip = $('#tip'); let hovered = null, focused = null, mx = 0, my = 0;
 renderer.domElement.addEventListener('pointermove', e => { mouse.set(e.clientX/W()*2-1, -(e.clientY/H())*2+1); mx = mouse.x; my = mouse.y; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; });
 renderer.domElement.addEventListener('pointerleave', () => mouse.set(-9, -9));
-const STOPS = ['about','menu','services','quote','contact','gallery','reviews']; let stopIdx = 2, down = null, swiped = false;
+const STOPS = ['about','menu','g1','services','g4','quote','contact','gallery','g6','reviews']; let stopIdx = 2, down = null, swiped = false;
 function goStop(i, dur){ stopIdx = (i + STOPS.length) % STOPS.length; const k = STOPS[stopIdx], p = items[k].position;
   $('#rlabel').textContent = items[k].userData.label.split(' —')[0];
   Object.keys(items).forEach(n => gsap.to(items[n].position, {y: n === k ? .08 : 0, duration:.5}));
@@ -671,6 +700,7 @@ window.focusOn = k => { const g = items[k]; if (!g) return; if (STOPS.includes(k
   gsap.to(look, {x:p.x - shift, y:.25, z:p.z, duration:1.4, ease:'power3.inOut'}); } }
   if (k === 'services') gsap.to(g.userData.cloche.position, {y:1.05, z:-.25, duration:1.1, delay:.5, ease:'power3.out'});
   if (k === 'quote') setSeats(+$('#guests').value);
+  if (k[0] === 'g' && k.length < 3){ window.showGuest(+k.slice(1)); setTimeout(() => openPanel('guest'), 650); return; }
   setTimeout(() => openPanel(k), 650); };
 window.goHome = () => { closePanels(); if (focused === 'services') gsap.to(items.services.userData.cloche.position, {y:.075, z:0, duration:.8}); focused = null;
   if (portrait()) return goStop(stopIdx, 1.3);
