@@ -158,7 +158,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 .xf{position:relative;height:250vh;height:250svh}
 .xs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
 .xw{position:absolute;inset:0;clip-path:inset(var(--t,22%) var(--s,19%) var(--b,14%) var(--s,19%) round var(--r,4px));will-change:clip-path}
-.xw img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.18));will-change:transform}
+.xw img,.xw video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.18));will-change:transform}
 .xw .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,8,16,.35),rgba(31,8,16,0) 35%,rgba(31,8,16,0) 50%,rgba(31,8,16,.92) 88%);opacity:var(--o,0)}
 .xb{position:absolute;inset:calc(var(--t,22%) - 9px) calc(var(--s,19%) - 9px) calc(var(--b,14%) - 9px) calc(var(--s,19%) - 9px);border:1px solid rgba(244,238,227,.45);border-radius:6px;opacity:var(--fo,1);pointer-events:none}
 .xq{position:absolute;left:0;right:0;top:9%;padding:0 32px;text-align:center;opacity:var(--qo,1);transform:translateY(var(--qy,0))}
@@ -214,7 +214,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
       <div class="xq"><p>“Fifteen years of feeding the moments that matter.”</p></div>
       <div class="xb"></div>
       <span class="xcap">Elegant Eats · Cairo</span>
-      <div class="xw"><img data-pic="cover" data-w="1080" alt=""><div class="shade"></div></div>
+      <div class="xw"><video id="steakv" muted loop playsinline autoplay preload="metadata" poster="media/steak.jpg" aria-label="Sauce poured over a sliced grilled steak"><source src="media/steak.mp4" type="video/mp4"></video><div class="shade"></div></div>
       <div class="xt"><h2>Catering that makes <em>the moment.</em></h2><div class="stats"><div><b>300+</b><span>Clients</span></div><div><b>15+</b><span>Years</span></div><div><b>1,000</b><span>Guests</span></div></div></div>
       <p class="hint2">Scroll</p>
     </div>
@@ -445,6 +445,7 @@ const GO = [4,3,2,6,0,1,5];
 $('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
 $('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
 $('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
+const sv = $('#steakv'); if (sv) { sv.muted = true; const tryPlay = () => sv.play().catch(() => {}); tryPlay(); document.addEventListener('touchstart', tryPlay, {once:true, passive:true}); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
 /* words light up */
 const wr = $('#wr'); wr.innerHTML = wr.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = [...wr.children];
 /* scroll-driven effects */
