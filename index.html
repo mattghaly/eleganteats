@@ -168,16 +168,13 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 .stats{display:flex;gap:26px}.stats b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:30px;line-height:1}.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hint2{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:var(--qo,1)}
 /* guests: the logo wall */
-.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid rgba(244,238,227,.14)}
-.logos button{background:none;border:0;border-bottom:1px solid rgba(244,238,227,.14);min-height:112px;display:grid;place-items:center;padding:18px;transition:background .4s}
-.logos button:nth-child(odd){border-right:1px solid rgba(244,238,227,.14)}
-.logos button:last-child{grid-column:span 2;border-right:0}
-.logos button.on{background:rgba(244,238,227,.06)}
-.logos img{max-width:78%;max-height:58px;object-fit:contain;opacity:.88;transition:opacity .3s,transform .4s}.logos button.on img{opacity:1;transform:scale(1.05)}
-.story{margin-top:22px;min-height:96px;border:1px solid rgba(244,238,227,.25);border-radius:4px;padding:18px 20px;position:relative}
-.story::after{content:"";position:absolute;inset:5px;border:1px solid rgba(244,238,227,.12);border-radius:2px;pointer-events:none}
-.story b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D9D5A6;font-weight:400;margin-bottom:6px}
-.story p{margin:0;font-family:'Playfair Display',serif;font-size:19px;line-height:1.35}.story i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
+.gcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:28px -24px 0;padding:0 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gcards::-webkit-scrollbar{display:none}
+.gcard{flex:0 0 74%;scroll-snap-align:start;box-sizing:border-box;min-height:260px;padding:26px 22px 22px;border:1px solid rgba(244,238,227,.25);border-radius:4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:rgba(244,238,227,.03)}
+.gcard::after{content:"";position:absolute;inset:5px;border:1px solid rgba(244,238,227,.1);border-radius:2px;pointer-events:none}
+.gcard .gl{height:100px;display:grid;place-items:center}.gcard .gl img{max-width:70%;max-height:92px;object-fit:contain}
+.gcard b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D9D5A6;font-weight:400;margin-bottom:8px}
+.gcard p{margin:0;font-family:'Playfair Display',serif;font-size:18px;line-height:1.35}.gcard i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
+.gbar{display:flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;letter-spacing:.16em;color:var(--muted)}.gbar span{height:2px;width:10px;background:rgba(244,238,227,.3);transition:width .3s,background .3s}.gbar span.on{width:26px;background:#F4EEE3}.gbar em{margin-left:auto;font-style:normal}
 /* words that light up as you scroll */
 .wr{font-family:'Playfair Display',serif;font-size:clamp(24px,7vw,30px);line-height:1.35;margin:0}
 .wr span{opacity:.18;transition:opacity .35s}.wr span.lit{opacity:1}
@@ -226,8 +223,8 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
   <section class="sec" id="c3" aria-label="Our clients">
     <p class="kick rv">Trusted at the tables of</p>
     <h2 class="rv" style="margin-top:10px">Who has dined <em>with us.</em></h2>
-    <div class="logos rv" id="logos"></div>
-    <div class="story rv" id="story" aria-live="polite"><b id="sn2"></b><p id="ss"></p><i id="sm"></i></div>
+    <div class="gcards rv" id="gcards" aria-label="Client stories, swipe sideways"></div>
+    <div class="gbar rv" id="gbar" aria-hidden="true"></div>
   </section>
 
   <div class="divd" aria-hidden="true">• • • • • • • • • • •</div>
@@ -444,9 +441,10 @@ const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersect
 $$('#tm .rv').forEach(el => rio.observe(el));
 /* guests: logo wall */
 const G = window.GUESTS = [['Niche Magazine','Event story coming soon.','','logos/niche.png'],['Redrock International','Event story coming soon.','','logos/redrock.png'],['Safe','A corporate team gathering with open buffet tables.','Open Buffet','logos/safe.png'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet','logos/zammit.svg'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder','logos/eladl.png'],['Cairo English School','Event story coming soon.','','logos/ces.png'],['Midar','Event story coming soon.','','logos/midar.png']];
-$('#logos').innerHTML = G.map(([n,,,src], i) => `<button data-i="${i}" aria-label="${n}"><img src="${src}" alt="${n}" loading="lazy"></button>`).join('');
-const pick = i => { $$('#logos button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('#sn2').textContent = G[i][0]; $('#ss').textContent = G[i][1]; $('#sm').textContent = G[i][2]; };
-$$('#logos button').forEach(b => b.onclick = () => pick(+b.dataset.i)); pick(4);
+const GO = [4,3,2,6,0,1,5];
+$('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
+$('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
+$('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
 /* words light up */
 const wr = $('#wr'); wr.innerHTML = wr.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = [...wr.children];
 /* scroll-driven effects */
