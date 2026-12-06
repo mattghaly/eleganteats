@@ -180,6 +180,23 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 .wr span{opacity:.18;transition:opacity .35s}.wr span.lit{opacity:1}
 /* framed photo cards */
 .fc{margin-top:54px}
+.bk{margin-top:44px}.bframe{position:relative;margin-left:26px;border:1px solid rgba(244,238,227,.35);padding:8px;border-radius:2px}
+.bcap{position:absolute;left:-24px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.book{width:100%;aspect-ratio:4/5}.bpg{background:var(--wine);overflow:hidden}
+.bpg figure{margin:0;position:relative;width:100%;height:100%}.bpg img{width:100%;height:100%;object-fit:cover;display:block}
+.bpg figcaption{position:absolute;left:0;right:0;bottom:0;padding:42px 16px 14px;background:linear-gradient(180deg,rgba(31,8,16,0),rgba(31,8,16,.88));font-family:'Playfair Display',serif;font-size:18px;line-height:1.25;color:var(--cream)}
+.bpg figcaption span{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#D9D5A6;margin-bottom:4px}
+.bpg figcaption em{position:absolute;right:16px;bottom:15px;font-style:normal;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.bcov{background:var(--wine)}.bci{position:absolute;inset:10px;border:1px solid rgba(244,238,227,.4);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:20px}
+.bci::after{content:"";position:absolute;inset:5px;border:1px solid rgba(244,238,227,.14);pointer-events:none}
+.bci .bno{font-size:11px;letter-spacing:.3em;color:#D9D5A6}.bci b{font-family:'Playfair Display',serif;font-weight:400;font-size:34px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.bci i{font-family:'Playfair Display',serif;font-size:16px;color:var(--muted)}.bci .bsw{position:absolute;bottom:26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);animation:bsw 2.4s ease-in-out infinite}
+@keyframes bsw{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(8px);opacity:1}}
+.bcov::before{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,rgba(244,238,227,.22) 50%,rgba(244,238,227,.08));z-index:2;animation:peel 2.4s ease-in-out infinite;transform-origin:100% 100%}
+@keyframes peel{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}
+.bfoot{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0 26px}.bdots{display:flex;gap:6px}.bdots i{width:10px;height:2px;background:rgba(244,238,227,.3);transition:width .3s,background .3s}.bdots i.on{width:26px;background:var(--cream)}
+.bnext{background:none;border:0;color:var(--cream);font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;min-height:44px;padding:0 0 0 12px}
+.bk .d{margin:12px 0 0 26px}
 .fr{position:relative;margin:0 0 0 26px;border:1px solid rgba(244,238,227,.35);padding:8px;border-radius:2px}
 .fr .ph2{overflow:hidden;aspect-ratio:4/5;background:#2A0C13}
 .fr img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12) translateY(var(--py,0));will-change:transform}
@@ -236,29 +253,29 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
   <section class="sec" id="c2" aria-label="Our services" style="padding-top:40px">
     <p class="kick rv">What we serve</p>
     <h2 class="rv" style="margin-top:10px">Three ways <em>to feed a room.</em></h2>
-    <article class="fc rv">
-      <figure class="fr"><div class="ph2"><img data-pic="buffet" data-w="1080" alt=""></div><figcaption>Evening buffet, Cairo</figcaption></figure>
-      <a class="lbl" href="#c5" data-to="c5"><b>Open Buffet</b><i>Generous spreads, any size</i><span class="arr" aria-hidden="true">⟶</span></a>
+    <article class="bk rv" aria-label="Open Buffet, a book of photos you can swipe through">
+      <div class="bframe"><div class="book" id="book0"><div class="bpg bcov" data-density="hard"><div class="bci"><span class="bno">01</span><b>Open Buffet</b><i>Generous spreads, any size</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟶</span></span></div></div><div class="bpg"><figure><img data-pic="buffet" data-w="1080" alt="The evening buffet line"><figcaption><span>Open Buffet</span>The evening buffet line<em>1 / 3</em></figcaption></figure></div><div class="bpg"><figure><img data-pic="event" data-w="1080" alt="Fresh breads and croissants"><figcaption><span>Open Buffet</span>Fresh breads and croissants<em>2 / 3</em></figcaption></figure></div><div class="bpg"><figure><img data-pic="team" data-w="1080" alt="Salads, plated by our chefs"><figcaption><span>Open Buffet</span>Salads, plated by our chefs<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Open Buffet</span></div>
+      <div class="bfoot"><span class="bdots" id="bd0" aria-hidden="true"></span><button class="bnext" data-b="0" aria-label="Turn the page in Open Buffet">Next page <span aria-hidden="true">⟶</span></button></div>
       <p class="d">A generous spread of hot and cold dishes, styled beautifully and served for groups of any size.</p>
     </article>
-    <article class="fc rv">
-      <figure class="fr"><div class="ph2"><img data-pic="finger" data-w="1080" alt=""></div><figcaption>Sliders on oak</figcaption></figure>
-      <a class="lbl" href="#c5" data-to="c5"><b>Finger Foods</b><i>Made for mingling</i><span class="arr" aria-hidden="true">⟶</span></a>
+    <article class="bk rv" aria-label="Finger Foods, a book of photos you can swipe through">
+      <div class="bframe"><div class="book" id="book1"><div class="bpg bcov" data-density="hard"><div class="bci"><span class="bno">02</span><b>Finger Foods</b><i>Made for mingling</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟶</span></span></div></div><div class="bpg"><figure><img data-pic="finger" data-w="1080" alt="Sliders on an oak log"><figcaption><span>Finger Foods</span>Sliders on an oak log<em>1 / 3</em></figcaption></figure></div><div class="bpg"><figure><img data-pic="burgers" data-w="1080" alt="Beef, cheese and tomato"><figcaption><span>Finger Foods</span>Beef, cheese and tomato<em>2 / 3</em></figcaption></figure></div><div class="bpg"><figure><img data-pic="cover" data-w="1080" alt="Ready for the first guests"><figcaption><span>Finger Foods</span>Ready for the first guests<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Finger Foods</span></div>
+      <div class="bfoot"><span class="bdots" id="bd1" aria-hidden="true"></span><button class="bnext" data-b="1" aria-label="Turn the page in Finger Foods">Next page <span aria-hidden="true">⟶</span></button></div>
       <p class="d">Bite-sized canapés and appetizers, made for mingling, networking and celebrating.</p>
     </article>
-    <article class="fc rv">
-      <figure class="fr"><div class="ph2"><img data-pic="live" data-w="1080" alt=""></div><figcaption>Live grill station</figcaption></figure>
-      <a class="lbl" href="#c5" data-to="c5"><b>Live Stations</b><i>Cooked in front of your guests</i><span class="arr" aria-hidden="true">⟶</span></a>
+    <article class="bk rv" aria-label="Live Stations, a book of photos you can swipe through">
+      <div class="bframe"><div class="book" id="book2"><div class="bpg bcov" data-density="hard"><div class="bci"><span class="bno">03</span><b>Live Stations</b><i>Cooked in front of your guests</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟶</span></span></div></div><div class="bpg"><figure><img data-pic="live" data-w="1080" alt="Over open flame"><figcaption><span>Live Stations</span>Over open flame<em>1 / 3</em></figcaption></figure></div><div class="bpg"><figure><img data-pic="setup" data-w="1080" alt="Grilled steak with rosemary"><figcaption><span>Live Stations</span>Grilled steak with rosemary<em>2 / 3</em></figcaption></figure></div><div class="bpg"><figure><img src="media/steak.jpg" alt="Finished with sauce, at the table" loading="lazy"><figcaption><span>Live Stations</span>Finished with sauce, at the table<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Live Stations</span></div>
+      <div class="bfoot"><span class="bdots" id="bd2" aria-hidden="true"></span><button class="bnext" data-b="2" aria-label="Turn the page in Live Stations">Next page <span aria-hidden="true">⟶</span></button></div>
       <p class="d">Chefs cooking fresh in front of your guests — theatre and flavour in one.</p>
     </article>
   </section>
 
-  <section class="xf" id="x2" aria-label="Our events" style="height:220vh;height:220svh">
+  <section class="xf" id="x2" aria-label="Our events">
     <div class="xs">
       <div class="xq"><p>“From the first plate to the last guest.”</p></div>
       <div class="xb"></div>
       <span class="xcap">From our events</span>
-      <div class="xw"><img data-pic="event" data-w="1080" alt=""><div class="shade"></div></div>
+      <div class="xw"><img data-pic="event" data-w="1080" data-eager="1" alt=""><div class="shade"></div></div>
       <div class="xt"><p class="kick">From our events</p><h2>Set, served <em>and remembered.</em></h2><a class="btno" style="align-self:flex-start" href="https://www.instagram.com/eleganteats.catering/">More on Instagram</a></div>
     </div>
   </section>
@@ -412,6 +429,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/page-flip.browser.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -426,7 +444,7 @@ const PICS = { cover:['Cover_4.jpg','Mini sliders on a wooden serving board'], t
 const optimize = /^https?:/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.hostname);
 window.picURL = (k, w) => optimize ? '/_vercel/image?url=' + encodeURIComponent(OLD + PICS[k][0]) + '&w=' + w + '&q=75' : OLD + PICS[k][0];
 function setPic(img){ const k = img.dataset.pic; if (!PICS[k]) return; img.dataset.f = ''; img.onerror = () => { if (!img.dataset.f){ img.dataset.f = '1'; img.src = OLD + PICS[k][0]; } };
-  if (!img.getAttribute('alt')) img.alt = PICS[k][1]; img.decoding = 'async'; if (!img.closest('#intro')) img.loading = 'lazy'; img.src = picURL(k, +img.dataset.w || 1080); }
+  if (!img.getAttribute('alt')) img.alt = PICS[k][1]; img.decoding = 'async'; if (!img.closest('#intro') && !img.dataset.eager) img.loading = 'lazy'; img.src = picURL(k, +img.dataset.w || 1080); }
 const gal = ['cover','buffet','live','finger','setup','event','burgers','team'];
 $('#thumbs').innerHTML = gal.map(k => `<button data-k="${k}" class="${k === 'cover' ? 'on' : ''}" aria-label="Show photo: ${PICS[k][1]}"><img data-pic="${k}" data-w="640" alt=""></button>`).join('');
 $$('#thumbs button').forEach(b => b.onclick = () => { $$('#thumbs button').forEach(x => x.classList.toggle('on', x === b)); const big = $('#bigph'); big.dataset.pic = b.dataset.k; big.removeAttribute('alt'); setPic(big); });
@@ -446,19 +464,25 @@ $('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<artic
 $('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
 $('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
 const sv = $('#steakv'); if (sv) { sv.muted = true; const tryPlay = () => sv.play().catch(() => {}); tryPlay(); document.addEventListener('touchstart', tryPlay, {once:true, passive:true}); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
+/* service books */
+if (window.St) $$('.book').forEach((el, k) => { const n = el.children.length; const dots = $('#bd' + k); dots.innerHTML = Array.from({length:n}, (_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+  const w = el.clientWidth || 300; const bk = new St.PageFlip(el, {width:w, height:Math.round(w * 1.25), size:'fixed', usePortrait:true, showCover:false, mobileScrollSupport:true, maxShadowOpacity:.55, flippingTime:800, swipeDistance:20, drawShadow:true});
+  bk.loadFromHTML(el.querySelectorAll('.bpg')); bk.on('flip', e => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === e.data)));
+  $('.bnext[data-b="' + k + '"]').onclick = () => { if (bk.getCurrentPageIndex() >= n - 1) bk.flip(0); else bk.flipNext(); }; });
 /* words light up */
 const wr = $('#wr'); wr.innerHTML = wr.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = [...wr.children];
 /* scroll-driven effects */
 const xfs = $$('.xf'), frs = $$('#tm .fr');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 let ticking = false;
-function frame(){ ticking = false; if (getComputedStyle($('#tm')).display === 'none') return; const vh = innerHeight;
-  xfs.forEach(x => { const r = x.getBoundingClientRect(); const raw = clamp(-r.top / (r.height - vh), 0, 1); const p = ease(clamp(raw / .8, 0, 1)); const s = x.firstElementChild.style;
+const tmEl = $('#tm'); function frame(){ ticking = false; if (getComputedStyle(tmEl).display === 'none') return; const vh = innerHeight; let more = false;
+  xfs.forEach(x => { const r = x.getBoundingClientRect(); const raw = clamp(-r.top / (r.height - vh), 0, 1); const tg = clamp(raw / .8, 0, 1); x._p = x._p == null ? tg : x._p + (tg - x._p) * .2; if (Math.abs(tg - x._p) > .0015) more = true; else x._p = tg; const p = ease(x._p); const s = x.firstElementChild.style;
     s.setProperty('--t', (22 * (1 - p)) + '%'); s.setProperty('--b', (14 * (1 - p)) + '%'); s.setProperty('--s', (19 * (1 - p)) + '%'); s.setProperty('--r', (4 * (1 - p)) + 'px');
     s.setProperty('--z', (1.18 - .18 * p).toFixed(3)); s.setProperty('--fo', clamp(1 - p * 2.2, 0, 1)); s.setProperty('--qo', clamp(1 - p * 2.5, 0, 1)); s.setProperty('--qy', (-30 * p) + 'px');
     s.setProperty('--o', clamp((p - .5) * 2, 0, 1)); const t = clamp((p - .72) / .28, 0, 1); s.setProperty('--to', t); s.setProperty('--ty', (20 * (1 - t)) + 'px'); });
   frs.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height / 2 - vh / 2) / vh; f.style.setProperty('--py', (k * 24).toFixed(1) + 'px'); });
   const wrr = wr.getBoundingClientRect(); const wp = clamp((vh * .85 - wrr.top) / (wrr.height + vh * .35), 0, 1); const lit = Math.round(wp * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+  if (more && !ticking){ ticking = true; requestAnimationFrame(frame); }
 }
 addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
 addEventListener('resize', frame); frame();
