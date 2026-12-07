@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elegant Eats — The Table</title>
 <link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-SemiBold.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter-VariableFont.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-SemiBold.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter-VariableFont.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}#steakv::-webkit-media-controls,#steakv::-webkit-media-controls-start-playback-button,#steakv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+</style>
 <style>
 /* VOICE: candlelit, generous, a little theatrical
    IDEA: the website is a laid catering table; every dish opens a section
@@ -50,17 +51,20 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 #intro .mark{position:relative;width:min(560px,80vw);aspect-ratio:1400/420}
 #intro .lg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1)}
 #intro .mark{perspective:900px}
-#intro .mono{position:absolute;left:50%;top:50%;width:min(170px,34vw);transform:translate(-50%,-50%) scale(.92);opacity:0;filter:blur(6px);will-change:transform,opacity,filter;transition:opacity 1.1s ease,filter 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-#intro.s1 .mono{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}
-#intro.s2 .mono{opacity:0;filter:blur(8px);transform:translate(-50%,-50%) scale(1.35);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.6s cubic-bezier(.65,0,.35,1)}
-#intro .lg{transform:scale(.9);filter:blur(8px);will-change:transform,opacity,filter;transition:opacity 1.5s cubic-bezier(.4,0,.2,1) .25s,filter 1.5s ease .25s,transform 1.8s cubic-bezier(.65,0,.35,1)}
-#intro.s2 .lg{opacity:1;filter:blur(0);transform:none}
+#intro .pc{position:absolute;opacity:0;will-change:transform,opacity;backface-visibility:visible;transition:transform 1.7s cubic-bezier(.65,0,.35,1),opacity 1.1s ease}
+#intro .pc img{display:block;width:100%;height:100%}
+#intro .p1{left:.143%;top:11.43%;width:8.07%;height:52.62%;transform:translate(419.8%,23.3%) scale(2.814,2.661)}
+#intro .p2{left:66.857%;top:2.381%;width:7.857%;height:70.71%;transform:translate(-112.6%,17.34%) rotateY(180deg) scale(2.89,1.98)}
+#intro.s1 .pc{opacity:1}
+#intro.s2 .pc{transform:none}
+#intro.s3 .pc{opacity:0;transition:transform 1.7s cubic-bezier(.65,0,.35,1),opacity 1s ease .35s}
+#intro.s3 .lg{opacity:1}
 #intro .ld{position:absolute;bottom:40px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .6s}
 #intro.wait .ld{opacity:1}
 #intro.up{transform:translateY(-100%)}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 75% 70% at 50% 58%,transparent 50%,rgba(0,0,0,.6) 100%)}
 </style>
-<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><img class="mono" src="mono.png" alt="" aria-hidden="true"></div><p class="ld">Setting the table…</p></div>
+<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><div class="pc p1" aria-hidden="true"><img src="mono-l.png" alt=""></div><div class="pc p2" aria-hidden="true"><img src="mono-r.png" alt=""></div></div><p class="ld">Setting the table…</p></div>
 <div id="vig" aria-hidden="true"></div>
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
@@ -234,7 +238,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
       <div class="xq"><p>“Fifteen years of feeding the moments that matter.”</p></div>
       <div class="xb"></div>
       <span class="xcap">Elegant Eats · Cairo</span>
-      <div class="xw"><video id="steakv" muted loop playsinline autoplay preload="metadata" poster="media/steak.jpg" aria-label="Sauce poured over a sliced grilled steak"><source src="media/steak.mp4" type="video/mp4"></video><div class="shade"></div></div>
+      <div class="xw"><video id="steakv" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback poster="media/steak.jpg" aria-label="Sauce poured over a sliced grilled steak"><source src="media/steak.mp4" type="video/mp4"></video><div class="shade"></div></div>
       <div class="xt"><h2>Catering that makes <em>the moment.</em></h2><div class="stats"><div><b>300+</b><span>Clients</span></div><div><b>15+</b><span>Years</span></div><div><b>1,000</b><span>Guests</span></div></div></div>
       <p class="hint2">Scroll</p>
     </div>
@@ -461,7 +465,7 @@ const GO = [4,0,2,3,5,6,1];
 $('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
 $('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
 $('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
-const sv = $('#steakv'); if (sv) { sv.muted = true; const tryPlay = () => sv.play().catch(() => {}); tryPlay(); document.addEventListener('touchstart', tryPlay, {once:true, passive:true}); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
+const sv = $('#steakv'); if (sv) { sv.muted = true; sv.defaultMuted = true; sv.setAttribute('muted', ''); const tryPlay = () => { if (sv.paused) sv.play().catch(() => {}); }; tryPlay(); sv.addEventListener('loadeddata', tryPlay); sv.addEventListener('canplay', tryPlay); ['touchstart','pointerdown','scroll','click'].forEach(ev => addEventListener(ev, tryPlay, {passive:true, once:true})); const ie = document.getElementById('intro'); if (ie) ie.addEventListener('click', tryPlay); document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); }); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
 /* service books: drag anywhere to turn */
 $$('.book').forEach((el, k) => { const L = [...el.children], n = L.length, dots = $('#bd' + k); let idx = 0;
   dots.innerHTML = L.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
