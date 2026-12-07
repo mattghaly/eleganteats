@@ -7,6 +7,8 @@
 <link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-SemiBold.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter-VariableFont.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}#steakv::-webkit-media-controls,#steakv::-webkit-media-controls-start-playback-button,#steakv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 @media (max-width:760px){html:not(.f3d) .top .cta[data-go="quote"]{display:none}}
+.top .wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cream);font:inherit}html.f3d .top .wa span{display:none}html.f3d .top .wa{padding:8px 10px}.top .wa svg{flex:none}
+@media (max-width:760px){html:not(.f3d) .top .wa{min-height:44px;padding:0 16px}}
 </style>
 <style>
 /* VOICE: candlelit, generous, a little theatrical
@@ -70,7 +72,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
   <img src="logo.png" alt="Elegant Eats Catering">
-  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Tasting menu</button><button class="cta" data-go="quote">Get a quote</button></span>
+  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Tasting menu</button><button class="cta" data-go="quote">Get a quote</button><a class="cta wa" href="https://wa.me/201206878458?text=Hi%20Fady%2C%20I%27m%20interested%20in%20doing%20an%20event%20with%20you." target="_blank" rel="noopener" aria-label="Chat with Fady on WhatsApp"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.6 1.9 6.6L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.8-.6-5.4-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a></span>
 </header>
 <div class="rail" id="rail"><button id="rp" aria-label="Previous dish">‹</button><button id="ropen" class="ropen"><span id="rlabel">Services</span><small>Tap to open</small></button><button id="rn" aria-label="Next dish">›</button></div>
 <div class="hint" id="hint"><p>Pull up a chair.</p><small>Hover a dish, click or tap to open it</small></div>
