@@ -6,6 +6,7 @@
 <title>Elegant Eats — The Table</title>
 <link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-SemiBold.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter-VariableFont.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}#steakv::-webkit-media-controls,#steakv::-webkit-media-controls-start-playback-button,#steakv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+@media (max-width:760px){html:not(.f3d) .top .cta[data-go="quote"]{display:none}}
 </style>
 <style>
 /* VOICE: candlelit, generous, a little theatrical
@@ -465,7 +466,14 @@ const GO = [4,0,2,3,5,6,1];
 $('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
 $('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
 $('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
-const sv = $('#steakv'); if (sv) { sv.muted = true; sv.defaultMuted = true; sv.setAttribute('muted', ''); const tryPlay = () => { if (sv.paused) sv.play().catch(() => {}); }; tryPlay(); sv.addEventListener('loadeddata', tryPlay); sv.addEventListener('canplay', tryPlay); ['touchstart','pointerdown','scroll','click'].forEach(ev => addEventListener(ev, tryPlay, {passive:true, once:true})); const ie = document.getElementById('intro'); if (ie) ie.addEventListener('click', tryPlay); document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); }); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
+const sv = $('#steakv'); if (sv) { sv.muted = true; sv.defaultMuted = true; sv.setAttribute('muted', ''); sv.setAttribute('playsinline', '');
+  const tryPlay = () => { if (sv.paused) { const pr = sv.play(); if (pr) pr.catch(() => {}); } };
+  const gestures = ['touchend','click','pointerup','keydown']; const onGesture = () => tryPlay();
+  gestures.forEach(ev => addEventListener(ev, onGesture, {passive:true, capture:true}));
+  sv.addEventListener('playing', () => gestures.forEach(ev => removeEventListener(ev, onGesture, {capture:true})));
+  ['loadedmetadata','loadeddata','canplay'].forEach(ev => sv.addEventListener(ev, tryPlay)); addEventListener('scroll', tryPlay, {passive:true}); addEventListener('pageshow', tryPlay);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); }); tryPlay();
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause()), {threshold:0}).observe(sv); }
 /* service books: drag anywhere to turn */
 $$('.book').forEach((el, k) => { const L = [...el.children], n = L.length, dots = $('#bd' + k); let idx = 0;
   dots.innerHTML = L.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
