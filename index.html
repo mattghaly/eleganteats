@@ -50,21 +50,23 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 #intro .mark{position:relative;width:min(560px,80vw);aspect-ratio:1400/420}
 #intro .lg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1)}
 #intro .mark{perspective:900px}
-#intro .pc{position:absolute;overflow:hidden;opacity:0;will-change:transform,opacity;transition:transform 1.7s cubic-bezier(.65,0,.35,1),opacity 1.1s ease}
+#intro .pc{position:absolute;overflow:hidden;opacity:0;will-change:transform,opacity;transition:transform 1.7s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+#intro .mono{position:absolute;left:50%;top:50%;width:46.45%;transform:translate(-50%,-50%) scale(.94);opacity:0;transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+#intro.s1 .mono{opacity:1;transform:translate(-50%,-50%)}
+#intro.s2 .mono{opacity:0;transition:opacity .4s ease}
 #intro .pc img{position:absolute;display:block;max-width:none}
-#intro .p1{left:.143%;top:11.43%;width:8.07%;height:52.62%;transform:translate(450.1%,23.3%) scale(2.354,2.66)}
+#intro .p1{left:.143%;top:11.43%;width:8.07%;height:52.62%;transform:translate(424%,23.3%) scale(2.877,2.66)}
 #intro .p1 img{width:1238.9%;left:-1.77%;top:-21.72%}
-#intro .p2{left:66.857%;top:2.381%;width:7.857%;height:70.71%;transform:translate(-143.7%,17.34%) rotateY(180deg) scale(2.417,1.98)}
+#intro .p2{left:66.857%;top:2.381%;width:7.857%;height:70.71%;transform:translate(-117%,17.34%) rotateY(180deg) scale(2.952,1.98)}
 #intro .p2 img{width:1272.7%;left:-850.9%;top:-3.37%}
-#intro.s1 .pc{opacity:1}
-#intro.s2 .pc{transform:none}
+#intro.s2 .pc{opacity:1;transform:none}
 #intro.s3 .lg{opacity:1;clip-path:inset(0 0 0 0);filter:none}
 #intro .ld{position:absolute;bottom:40px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .6s}
 #intro.wait .ld{opacity:1}
 #intro.up{transform:translateY(-100%)}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 75% 70% at 50% 58%,transparent 50%,rgba(0,0,0,.6) 100%)}
 </style>
-<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><div class="pc p1" aria-hidden="true"><img src="logo.png" alt=""></div><div class="pc p2" aria-hidden="true"><img src="logo.png" alt=""></div></div><p class="ld">Setting the table…</p></div>
+<div id="intro" aria-label="Elegant Eats Catering — tap to skip"><div class="mark"><img class="lg" src="logo.png" alt="Elegant Eats Catering"><img class="mono" src="mono.png" alt="" aria-hidden="true"><div class="pc p1" aria-hidden="true"><img src="logo.png" alt=""></div><div class="pc p2" aria-hidden="true"><img src="logo.png" alt=""></div></div><p class="ld">Setting the table…</p></div>
 <div id="vig" aria-hidden="true"></div>
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
@@ -160,23 +162,23 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 /* the opening frame */
 .xf{position:relative;height:250vh;height:250svh}
 .xs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
-.xw{position:absolute;inset:0;clip-path:inset(var(--t,22%) var(--s,19%) var(--b,14%) var(--s,19%) round var(--r,4px));will-change:clip-path}
-.xw img,.xw video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.18));will-change:transform}
-.xw .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,43,26,.35),rgba(28,43,26,0) 35%,rgba(28,43,26,0) 50%,rgba(28,43,26,.92) 88%);opacity:var(--o,0)}
-.xb{position:absolute;inset:calc(var(--t,22%) - 9px) calc(var(--s,19%) - 9px) calc(var(--b,14%) - 9px) calc(var(--s,19%) - 9px);border:1px solid rgba(253,242,206,.45);border-radius:6px;opacity:var(--fo,1);pointer-events:none}
-.xq{position:absolute;left:0;right:0;top:9%;padding:0 32px;text-align:center;opacity:var(--qo,1);transform:translateY(var(--qy,0))}
+.xw{position:absolute;inset:0;overflow:hidden;border-radius:3px;transform-origin:50% 50%;transform:translate3d(0,4vh,0) scale(.62,.64);will-change:transform;backface-visibility:hidden}
+.xw img,.xw video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;transform:scale(1.9,1.84);will-change:transform;backface-visibility:hidden}
+.xw .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,43,26,.35),rgba(28,43,26,0) 35%,rgba(28,43,26,0) 50%,rgba(28,43,26,.92) 88%);opacity:0;will-change:opacity}
+.xb{position:absolute;inset:0;border:1px solid rgba(253,242,206,.45);border-radius:6px;transform-origin:50% 50%;transform:translate3d(0,4vh,0) scale(.665,.68);pointer-events:none;will-change:transform,opacity}
+.xq{position:absolute;left:0;right:0;top:9%;padding:0 32px;text-align:center;will-change:transform,opacity}
 .xq p{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,5.6vw,26px);line-height:1.3}
-.xcap{position:absolute;left:calc(var(--s,19%) - 30px);bottom:calc(var(--b,14%) + 2px);writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:var(--fo,1)}
-.xt{position:absolute;left:24px;right:24px;bottom:56px;display:flex;flex-direction:column;gap:14px;opacity:var(--to,0);transform:translateY(var(--ty,20px))}
+.xcap{position:absolute;left:calc(19% - 30px);bottom:calc(14% + 2px);will-change:opacity;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.xt{position:absolute;left:24px;right:24px;bottom:56px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translate3d(0,20px,0);will-change:transform,opacity}
 .stats{display:flex;gap:26px}.stats b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:30px;line-height:1}.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hint2{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:var(--qo,1)}
+.hint2{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);will-change:opacity}
 /* guests: the logo wall */
 .gcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:28px -24px 0;padding:0 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gcards::-webkit-scrollbar{display:none}
-.gcard{color:#354E30;background:#FDF2CE !important;border-color:rgba(142,59,43,.45) !important;flex:0 0 74%;scroll-snap-align:start;box-sizing:border-box;min-height:260px;padding:26px 22px 22px;border:1px solid rgba(253,242,206,.25);border-radius:4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:rgba(253,242,206,.03)}
-.gcard::after{content:"";position:absolute;inset:5px;border:1px solid rgba(53,78,48,.18);border-radius:2px;pointer-events:none}
+.gcard{flex:0 0 74%;scroll-snap-align:start;box-sizing:border-box;min-height:260px;padding:26px 22px 22px;border:1px solid rgba(253,242,206,.25);border-radius:4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:rgba(253,242,206,.03)}
+.gcard::after{content:"";position:absolute;inset:5px;border:1px solid rgba(253,242,206,.1);border-radius:2px;pointer-events:none}
 .gcard .gl{height:100px;display:grid;place-items:center}.gcard .gl img{max-width:70%;max-height:92px;object-fit:contain}
-.gcard b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8E3B2B;font-weight:400;margin-bottom:8px}
-.gcard p{margin:0;font-family:'Playfair Display',serif;font-size:18px;line-height:1.35}.gcard i{display:block;font-style:normal;font-size:13px;color:rgba(53,78,48,.75);margin-top:6px}
+.gcard b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E8A48B;font-weight:400;margin-bottom:8px}
+.gcard p{margin:0;font-family:'Playfair Display',serif;font-size:18px;line-height:1.35}.gcard i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
 .gbar{display:flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;letter-spacing:.16em;color:var(--muted)}.gbar span{height:2px;width:10px;background:rgba(253,242,206,.3);transition:width .3s,background .3s}.gbar span.on{width:26px;background:#FDF2CE}.gbar em{margin-left:auto;font-style:normal}
 /* words that light up as you scroll */
 .wr{font-family:'Playfair Display',serif;font-size:clamp(24px,7vw,30px);line-height:1.35;margin:0}
@@ -218,6 +220,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 #c5 form{display:flex;flex-direction:column;gap:13px}
 .pl2{display:flex;flex-wrap:wrap;gap:8px}.pl2 label{position:relative}.pl2 input{position:absolute;opacity:0}
 .pl2 span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid rgba(253,242,206,.45);font-size:15px}
+.pl2.occ{flex-wrap:nowrap;gap:6px}.pl2.occ span{padding:0 13px;font-size:14px;white-space:nowrap}
 .pl2 input:checked+span{background:var(--cream);color:var(--wine);border-color:var(--cream)}.pl2 input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
 .lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .gnum{font-family:'Playfair Display',serif;font-size:44px;line-height:1}
@@ -292,8 +295,8 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
       <p class="kick">Get a quote</p>
       <h2>Plan your <em>event.</em></h2>
       <div style="display:flex;flex-direction:column;gap:8px"><span class="lab">What's the occasion?</span>
-        <div class="pl2" role="radiogroup" aria-label="Occasion">
-          <label><input type="radio" name="tev" value="0" checked><span>Corporate event</span></label>
+        <div class="pl2 occ" role="radiogroup" aria-label="Occasion">
+          <label><input type="radio" name="tev" value="0" checked><span>Corporate</span></label>
           <label><input type="radio" name="tev" value="1"><span>Wedding</span></label>
           <label><input type="radio" name="tev" value="2"><span>Other occasion</span></label>
         </div></div>
@@ -461,7 +464,7 @@ $$('#tm .rv').forEach(el => rio.observe(el));
 /* guests: logo wall */
 const G = window.GUESTS = [['Niche Magazine','“It was a very good iftar in Ramadan.”','Nady Ghaly, CEO','logos/niche.png'],['Redrock International','Event story coming soon.','','logos/redrock.png'],['Safe','“The food was wonderful, we enjoyed it a lot.”','Sara Aziz, CEO','logos/safe.png'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet','logos/zammit.svg'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder','logos/eladl.png'],['Cairo English School','The teachers enjoyed it a lot.','','logos/ces.png'],['Midar','Event story coming soon.','','logos/midar.png']];
 const GO = [4,0,2,3,5,6,1];
-$('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src.replace(/\.(png|svg)$/, '-g.$1')}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
+$('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
 $('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
 $('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
 const sv = $('#steakv'); if (sv) { sv.muted = true; const tryPlay = () => sv.play().catch(() => {}); tryPlay(); document.addEventListener('touchstart', tryPlay, {once:true, passive:true}); new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tryPlay() : sv.pause())).observe(sv); }
@@ -492,13 +495,23 @@ const wr = $('#wr'); wr.innerHTML = wr.textContent.trim().split(/\s+/).map(w => 
 const xfs = $$('.xf'), frs = $$('#tm .fr');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 let ticking = false;
-const tmEl = $('#tm'); function frame(){ ticking = false; if (getComputedStyle(tmEl).display === 'none') return; const vh = innerHeight; let more = false;
-  xfs.forEach(x => { const r = x.getBoundingClientRect(); const raw = clamp(-r.top / (r.height - vh), 0, 1); const tg = clamp(raw / .8, 0, 1); x._p = x._p == null ? tg : x._p + (tg - x._p) * .2; if (Math.abs(tg - x._p) > .0015) more = true; else x._p = tg; const p = ease(x._p); const s = x.firstElementChild.style;
-    s.setProperty('--t', (22 * (1 - p)) + '%'); s.setProperty('--b', (14 * (1 - p)) + '%'); s.setProperty('--s', (19 * (1 - p)) + '%'); s.setProperty('--r', (4 * (1 - p)) + 'px');
-    s.setProperty('--z', (1.18 - .18 * p).toFixed(3)); s.setProperty('--fo', clamp(1 - p * 2.2, 0, 1)); s.setProperty('--qo', clamp(1 - p * 2.5, 0, 1)); s.setProperty('--qy', (-30 * p) + 'px');
-    s.setProperty('--o', clamp((p - .5) * 2, 0, 1)); const t = clamp((p - .72) / .28, 0, 1); s.setProperty('--to', t); s.setProperty('--ty', (20 * (1 - t)) + 'px'); });
+const phoneMQ = matchMedia('(max-width:760px)'); let lastLit = -1;
+const XS = xfs.map(x => ({x, w:$('.xw', x), m:x.querySelector('.xw img, .xw video'), b:$('.xb', x), sh:$('.shade', x), q:$('.xq', x), t:$('.xt', x), cap:$('.xcap', x), h:x.querySelector('.hint2'), p:null, last:-1}));
+function frame(){ ticking = false; if (!phoneMQ.matches || document.documentElement.classList.contains('f3d')) return; const vh = innerHeight; let more = false;
+  XS.forEach(e => { const r = e.x.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50){ return; }
+    const tg = clamp(clamp(-r.top / (r.height - vh), 0, 1) / .8, 0, 1);
+    e.p = e.p == null ? tg : e.p + (tg - e.p) * .28; if (Math.abs(tg - e.p) > .0008) more = true; else e.p = tg;
+    const p = ease(e.p); if (Math.abs(p - e.last) < .0003) return; e.last = p; const q = 1 - p;
+    const sx = 1 - .38 * q, sy = 1 - .36 * q, ty = (.04 * vh * q).toFixed(2), z = 1.18 - .18 * p;
+    e.w.style.transform = `translate3d(0,${ty}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+    if (e.m) e.m.style.transform = `scale(${(z / sx).toFixed(4)},${(z / sy).toFixed(4)})`;
+    const fo = clamp(1 - p * 2.2, 0, 1); e.b.style.opacity = fo; e.cap.style.opacity = fo;
+    if (fo > 0) e.b.style.transform = `translate3d(0,${ty}px,0) scale(${(sx + 18 / innerWidth).toFixed(4)},${(sy + 18 / vh).toFixed(4)})`;
+    e.sh.style.opacity = clamp((p - .5) * 2, 0, 1);
+    e.q.style.opacity = clamp(1 - p * 2.5, 0, 1); if (e.h) e.h.style.opacity = e.q.style.opacity; e.q.style.transform = `translate3d(0,${(-30 * p).toFixed(1)}px,0)`;
+    const t = clamp((p - .72) / .28, 0, 1); e.t.style.opacity = t; e.t.style.transform = `translate3d(0,${(20 * (1 - t)).toFixed(1)}px,0)`; });
   frs.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height / 2 - vh / 2) / vh; f.style.setProperty('--py', (k * 24).toFixed(1) + 'px'); });
-  const wrr = wr.getBoundingClientRect(); const wp = clamp((vh * .85 - wrr.top) / (wrr.height + vh * .35), 0, 1); const lit = Math.round(wp * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+  const wrr = wr.getBoundingClientRect(); if (wrr.bottom > -100 && wrr.top < vh + 100){ const wp = clamp((vh * .85 - wrr.top) / (wrr.height + vh * .35), 0, 1); const lit = Math.round(wp * words.length); if (lit !== lastLit){ lastLit = lit; words.forEach((w, i) => w.classList.toggle('lit', i < lit)); } }
   if (more && !ticking){ ticking = true; requestAnimationFrame(frame); }
 }
 addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
