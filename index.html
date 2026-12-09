@@ -161,7 +161,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .divd{text-align:center;letter-spacing:.5em;color:rgba(253,242,206,.4);font-size:10px;padding:8px 0}
 /* the opening frame */
-.xf{position:relative;height:250vh;height:250svh}
+.xf{position:relative;height:175vh;height:175svh}
 .xs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
 .xw{position:absolute;inset:0;overflow:hidden;border-radius:3px;transform-origin:50% 50%;transform:translate3d(0,4vh,0) scale(.62,.64);will-change:transform;backface-visibility:hidden}
 .xw img,.xw video{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;transform:scale(1.9,1.84);will-change:transform;backface-visibility:hidden}
@@ -509,7 +509,7 @@ const XS = xfs.map(x => ({x, w:x.querySelector('.xw'), m:x.querySelector('.xw im
 function frame(){ ticking = false; if (!phoneMQ.matches || document.documentElement.classList.contains('f3d')) return; const vh = innerHeight; let more = false;
   XS.forEach(e => { const r = e.x.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50){ return; }
     const tg = clamp(clamp(-r.top / (r.height - vh), 0, 1) / .8, 0, 1);
-    e.p = e.p == null ? tg : e.p + (tg - e.p) * .28; if (Math.abs(tg - e.p) > .0008) more = true; else e.p = tg;
+    e.p = tg;
     const p = ease(e.p); if (Math.abs(p - e.last) < .0003) return; e.last = p; const q = 1 - p;
     const sx = 1 - .38 * q, sy = 1 - .36 * q, ty = (.04 * vh * q).toFixed(2), z = 1 + e.zm * q;
     e.w.style.transform = `translate3d(0,${ty}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
