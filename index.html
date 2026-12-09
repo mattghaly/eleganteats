@@ -280,12 +280,12 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
     </article>
   </section>
 
-  <section class="xf" id="x2" aria-label="Our events">
+  <section class="xf" id="x2" aria-label="Our events" data-zoom="0">
     <div class="xs">
       <div class="xq"><p>“From the first plate to the last guest.”</p></div>
       <div class="xb"></div>
       <span class="xcap">From our events</span>
-      <div class="xw"><img data-pic="event" data-w="1080" data-eager="1" alt=""><div class="shade"></div></div>
+      <div class="xw"><img src="media/events.jpg" alt="Croissants and breads laid out for an event" decoding="async"><div class="shade"></div></div>
       <div class="xt"><p class="kick">From our events</p><h2>Set, served <em>and remembered.</em></h2><a class="btno" style="align-self:flex-start" href="https://www.instagram.com/eleganteats.catering/">More on Instagram</a></div>
     </div>
   </section>
@@ -505,13 +505,13 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4*t
 let ticking = false;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) scrollTo(0, 0);
 const phoneMQ = matchMedia('(max-width:760px)'); let lastLit = -1;
-const XS = xfs.map(x => ({x, w:x.querySelector('.xw'), m:x.querySelector('.xw img, .xw video'), b:x.querySelector('.xb'), sh:x.querySelector('.shade'), q:x.querySelector('.xq'), t:x.querySelector('.xt'), cap:x.querySelector('.xcap'), h:x.querySelector('.hint2'), p:null, last:-1}));
+const XS = xfs.map(x => ({x, w:x.querySelector('.xw'), m:x.querySelector('.xw img, .xw video'), b:x.querySelector('.xb'), sh:x.querySelector('.shade'), q:x.querySelector('.xq'), t:x.querySelector('.xt'), cap:x.querySelector('.xcap'), h:x.querySelector('.hint2'), zm:x.dataset.zoom === '0' ? 0 : .18, p:null, last:-1}));
 function frame(){ ticking = false; if (!phoneMQ.matches || document.documentElement.classList.contains('f3d')) return; const vh = innerHeight; let more = false;
   XS.forEach(e => { const r = e.x.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50){ return; }
     const tg = clamp(clamp(-r.top / (r.height - vh), 0, 1) / .8, 0, 1);
     e.p = e.p == null ? tg : e.p + (tg - e.p) * .28; if (Math.abs(tg - e.p) > .0008) more = true; else e.p = tg;
     const p = ease(e.p); if (Math.abs(p - e.last) < .0003) return; e.last = p; const q = 1 - p;
-    const sx = 1 - .38 * q, sy = 1 - .36 * q, ty = (.04 * vh * q).toFixed(2), z = 1.18 - .18 * p;
+    const sx = 1 - .38 * q, sy = 1 - .36 * q, ty = (.04 * vh * q).toFixed(2), z = 1 + e.zm * q;
     e.w.style.transform = `translate3d(0,${ty}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
     if (e.m) e.m.style.transform = `scale(${(z / sx).toFixed(4)},${(z / sy).toFixed(4)})`;
     const fo = clamp(1 - p * 2.2, 0, 1); e.b.style.opacity = fo; e.cap.style.opacity = fo;
