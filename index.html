@@ -6,7 +6,6 @@
 <title>Elegant Eats Catering | Cairo</title>
 <link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-VariableFont.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-SemiBold.woff2) format('woff2');font-weight:500 700;font-style:normal;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter-VariableFont.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}#steakv::-webkit-media-controls,#steakv::-webkit-media-controls-start-playback-button,#steakv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
-@media (max-width:760px){html:not(.f3d) .top .cta[data-go="quote"]{display:none}}
 .top .wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cream);font:inherit}html.f3d .top .wa span{display:none}html.f3d .top .wa{padding:8px 10px}.top .wa svg{flex:none}
 @media (max-width:760px){html:not(.f3d) .top .wa{min-height:44px;padding:0 16px}}
 @supports (animation-timeline: view()){
@@ -23,6 +22,8 @@
 @keyframes xh{0.0%{opacity:1.000}5.0%{opacity:0.999}10.0%{opacity:0.990}15.0%{opacity:0.966}20.0%{opacity:0.920}25.0%{opacity:0.844}30.0%{opacity:0.730}35.0%{opacity:0.571}40.0%{opacity:0.360}45.0%{opacity:0.089}50.0%{opacity:0.000}55.0%{opacity:0.000}60.0%{opacity:0.000}65.0%{opacity:0.000}70.0%{opacity:0.000}75.0%{opacity:0.000}80.0%{opacity:0.000}85.0%{opacity:0.000}90.0%{opacity:0.000}95.0%{opacity:0.000}100.0%{opacity:0.000}}
 @keyframes xt{0.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}5.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}10.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}15.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}20.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}25.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}30.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}35.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}40.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}45.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}50.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}55.0%{opacity:0.000;transform:translate3d(0,20.0px,0)}60.0%{opacity:0.086;transform:translate3d(0,18.3px,0)}65.0%{opacity:0.388;transform:translate3d(0,12.2px,0)}70.0%{opacity:0.614;transform:translate3d(0,7.7px,0)}75.0%{opacity:0.777;transform:translate3d(0,4.5px,0)}80.0%{opacity:0.886;transform:translate3d(0,2.3px,0)}85.0%{opacity:0.952;transform:translate3d(0,1.0px,0)}90.0%{opacity:0.986;transform:translate3d(0,0.3px,0)}95.0%{opacity:0.998;transform:translate3d(0,0.0px,0)}100.0%{opacity:1.000;transform:translate3d(0,0.0px,0)}}
 }
+html .top .cta.qbtn{position:relative;overflow:hidden;background:#8E3B2B!important;border-color:#8E3B2B!important;color:#FDF2CE!important;min-height:44px}.top .qbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(253,242,206,.45) 50%,transparent 70%);transform:translateX(-120%);animation:qsh 3.2s ease-in-out 1.5s infinite;pointer-events:none}@keyframes qsh{0%{transform:translateX(-120%)}55%,100%{transform:translateX(220%)}}@media (prefers-reduced-motion:reduce){.top .qbtn::after{animation:none}}
+.fl{grid-template-columns:1fr 1fr}.fl #tcw[hidden]{display:none}.fl.noco .dtw{grid-column:span 2}.dtw{position:relative}.dtv{display:flex;align-items:center;justify-content:space-between;height:40px;border-bottom:1px solid rgba(253,242,206,.35);font-size:17px;letter-spacing:.04em;text-transform:none;color:var(--cream);pointer-events:none}.dtv.empty{color:rgba(253,242,206,.45)}.dtv::after{content:"";width:16px;height:16px;border:1.5px solid #E3D9B4;border-top-width:4px;border-radius:2px;opacity:.85}.dtw input{position:absolute;left:0;right:0;bottom:0;height:42px;width:100%;opacity:0;cursor:pointer;color-scheme:dark}
 </style>
 <style>
 /* VOICE: candlelit, generous, a little theatrical
@@ -86,7 +87,7 @@ body.po .dock{left:calc((100vw - min(560px,46vw))/2)}body.po .top .cta{opacity:0
 <div id="stage" aria-hidden="true"></div>
 <header class="top">
   <img src="logo.png" alt="Elegant Eats Catering">
-  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Tasting menu</button><button class="cta" data-go="quote">Get a quote</button><a class="cta wa" href="https://wa.me/201206878458?text=Hi%20Fady%2C%20I%27m%20interested%20in%20doing%20an%20event%20with%20you." target="_blank" rel="noopener" aria-label="Chat with Fady on WhatsApp"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.6 1.9 6.6L3 29l7-2.2c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.8-.6-5.4-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a></span>
+  <span style="display:flex;gap:8px;pointer-events:auto"><button class="cta simplebtn" id="simple">Tasting menu</button><button class="cta qbtn" data-go="quote">Get a Quote</button></span>
 </header>
 <div class="rail" id="rail"><button id="rp" aria-label="Previous dish">‹</button><button id="ropen" class="ropen"><span id="rlabel">Services</span><small>Tap to open</small></button><button id="rn" aria-label="Next dish">›</button></div>
 <div class="hint" id="hint"><p>Pull up a chair.</p><small>Hover a dish, click or tap to open it</small></div>
@@ -189,18 +190,18 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 .hint2{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);will-change:opacity}
 /* guests: the logo wall */
 .gcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:28px -24px 0;padding:0 24px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gcards::-webkit-scrollbar{display:none}
-.gcard{flex:0 0 74%;scroll-snap-align:start;box-sizing:border-box;min-height:260px;padding:26px 22px 22px;border:1px solid rgba(253,242,206,.25);border-radius:4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:rgba(253,242,206,.03)}
+.gcard{flex:0 0 74%;scroll-snap-align:start;box-sizing:border-box;min-height:240px;padding:10px 4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:none;border:0}.gcard::after{display:none}
 .gcard::after{content:"";position:absolute;inset:5px;border:1px solid rgba(253,242,206,.1);border-radius:2px;pointer-events:none}
 .gcard .gl{height:100px;display:grid;place-items:center}.gcard .gl img{max-width:70%;max-height:92px;object-fit:contain}
 .gcard b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E8A48B;font-weight:400;margin-bottom:8px}
 .gcard p{margin:0;font-family:'Playfair Display',serif;font-size:18px;line-height:1.35}.gcard i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
 .gbar{display:flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;letter-spacing:.16em;color:var(--muted)}.gbar span{height:2px;width:10px;background:rgba(253,242,206,.3);transition:width .3s,background .3s}.gbar span.on{width:26px;background:#FDF2CE}.gbar em{margin-left:auto;font-style:normal}
 /* words that light up as you scroll */
-.wr{font-family:'Playfair Display',serif;font-size:clamp(24px,7vw,30px);line-height:1.35;margin:0}
+.wr{font-family:'Playfair Display',serif;font-size:clamp(24px,7vw,30px);line-height:1.3;margin:0;display:flex;flex-direction:column;gap:18px}.wr p{margin:0;padding-left:22px;position:relative}.wr p::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:#8E3B2B;transform:rotate(45deg)}
 .wr span{opacity:.18;transition:opacity .35s}.wr span.lit{opacity:1}
 /* framed photo cards */
 .fc{margin-top:54px}
-.bk{margin-top:44px}.bframe{position:relative;margin-left:26px;border:1px solid rgba(253,242,206,.35);padding:8px;border-radius:2px}
+.bk{margin-top:44px}.bframe{position:relative;margin-left:0;border:1px solid rgba(253,242,206,.35);padding:8px;border-radius:2px}
 .bcap{position:absolute;left:-24px;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .book{position:relative;width:100%;aspect-ratio:4/5;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;perspective:1700px;cursor:grab;background:var(--wine)}
 .leaf{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.25,.75,.2,1);will-change:transform}.leaf.drag{transition:none}
@@ -217,9 +218,9 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
 @keyframes bsw{0%,100%{transform:translateX(0);opacity:.6}50%{transform:translateX(8px);opacity:1}}
 .bcov::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,rgba(253,242,206,.22) 50%,rgba(253,242,206,.08));z-index:2;animation:peel 2.4s ease-in-out infinite;transform-origin:100% 100%}
 @keyframes peel{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}
-.bfoot{display:flex;align-items:center;min-height:20px;margin:14px 0 0 26px}.bdots{display:flex;gap:6px}.bdots i{width:10px;height:2px;background:rgba(253,242,206,.3);transition:width .3s,background .3s}.bdots i.on{width:26px;background:var(--cream)}
+.bfoot{display:flex;align-items:center;min-height:20px;margin:14px 0 0}.bdots{display:flex;gap:6px}.bdots i{width:10px;height:2px;background:rgba(253,242,206,.3);transition:width .3s,background .3s}.bdots i.on{width:26px;background:var(--cream)}
 
-.bk .d{margin:12px 0 0 26px}
+.bk .d{margin:12px 0 0}
 .fr{position:relative;margin:0 0 0 26px;border:1px solid rgba(253,242,206,.35);padding:8px;border-radius:2px}
 .fr .ph2{overflow:hidden;aspect-ratio:4/5;background:#24351F}
 .fr img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12) translateY(var(--py,0));will-change:transform}
@@ -271,26 +272,26 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
   <div class="divd" aria-hidden="true">• • • • • • • • • • •</div>
 
   <section class="sec" style="padding-top:60px;padding-bottom:30px">
-    <p class="wr" id="wr">Every event we cater is built around its guests: the food, the setting, the moment. For fifteen years, Fady Ehab and his team have fed company launches, weddings, iftars and celebrations of every size.</p>
+    <div class="wr" id="wr"><p>On time, every time.</p><p>The tasting is the promise: same quality on the day.</p><p>We never run out.</p><p>Every guest leaves full.</p></div>
   </section>
 
   <section class="sec" id="c2" aria-label="Our services" style="padding-top:40px">
     <p class="kick rv">What we serve</p>
     <h2 class="rv" style="margin-top:10px">Three ways <em>to feed a room.</em></h2>
-    <article class="bk rv" aria-label="Open Buffet: photos you can swipe through">
-      <div class="bframe"><div class="book" id="book0"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">01</span><b>Open Buffet</b><i>Generous spreads, any size</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1564638305579-5e395c9b62c7?w=900&q=75&auto=format&fit=crop" alt="A full spread, ready for guests" decoding="async"><figcaption><span>Open Buffet</span>A full spread, ready for guests<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1722477936580-84aa10762b0b?w=900&q=75&auto=format&fit=crop" alt="Hot dishes, kept warm" decoding="async"><figcaption><span>Open Buffet</span>Hot dishes, kept warm<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1660120447916-123439b05c40?w=900&q=75&auto=format&fit=crop" alt="Fresh salads, side by side" decoding="async"><figcaption><span>Open Buffet</span>Fresh salads, side by side<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Open Buffet</span></div>
+    <article class="bk rv" aria-label="Live Stations: photos you can swipe through">
+      <div class="bframe"><div class="book" id="book0"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">01</span><b>Live<br>Stations</b><i>Cooked in front of your guests</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1664463761167-ad704d263da6?w=900&q=75&auto=format&fit=crop" alt="Cooked over open fire" decoding="async"><figcaption><span>Live Stations</span>Cooked over open fire<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1763219805214-91fa634e6006?w=900&q=75&auto=format&fit=crop" alt="Fresh off the griddle" decoding="async"><figcaption><span>Live Stations</span>Fresh off the griddle<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1728395235153-5999948803cb?w=900&q=75&auto=format&fit=crop" alt="A station set for service" decoding="async"><figcaption><span>Live Stations</span>A station set for service<em>3 / 3</em></figcaption></figure></div></div></div>
       <div class="bfoot"><span class="bdots" id="bd0" aria-hidden="true"></span></div>
+      <p class="d">Chefs cooking fresh in front of your guests, theatre and flavour in one.</p>
+    </article>
+    <article class="bk rv" aria-label="Open Buffet: photos you can swipe through">
+      <div class="bframe"><div class="book" id="book1"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">02</span><b>Open<br>Buffet</b><i>Generous spreads, any size</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1564638305579-5e395c9b62c7?w=900&q=75&auto=format&fit=crop" alt="A full spread, ready for guests" decoding="async"><figcaption><span>Open Buffet</span>A full spread, ready for guests<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1722477936580-84aa10762b0b?w=900&q=75&auto=format&fit=crop" alt="Hot dishes, kept warm" decoding="async"><figcaption><span>Open Buffet</span>Hot dishes, kept warm<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1660120447916-123439b05c40?w=900&q=75&auto=format&fit=crop" alt="Fresh salads, side by side" decoding="async"><figcaption><span>Open Buffet</span>Fresh salads, side by side<em>3 / 3</em></figcaption></figure></div></div></div>
+      <div class="bfoot"><span class="bdots" id="bd1" aria-hidden="true"></span></div>
       <p class="d">A generous spread of hot and cold dishes, styled beautifully and served for groups of any size.</p>
     </article>
     <article class="bk rv" aria-label="Finger Foods: photos you can swipe through">
-      <div class="bframe"><div class="book" id="book1"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">02</span><b>Finger Foods</b><i>Made for mingling</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1651763087839-4221cf6e30a7?w=900&q=75&auto=format&fit=crop" alt="Canapés by the tray" decoding="async"><figcaption><span>Finger Foods</span>Canapés by the tray<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1650847897525-64244fc9f8df?w=900&q=75&auto=format&fit=crop" alt="Vol-au-vents, still warm" decoding="async"><figcaption><span>Finger Foods</span>Vol-au-vents, still warm<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1603798125683-c3a62f748b62?w=900&q=75&auto=format&fit=crop" alt="Skewers for mingling" decoding="async"><figcaption><span>Finger Foods</span>Skewers for mingling<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Finger Foods</span></div>
-      <div class="bfoot"><span class="bdots" id="bd1" aria-hidden="true"></span></div>
-      <p class="d">Bite-sized canapés and appetizers, made for mingling, networking and celebrating.</p>
-    </article>
-    <article class="bk rv" aria-label="Live Stations: photos you can swipe through">
-      <div class="bframe"><div class="book" id="book2"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">03</span><b>Live Stations</b><i>Cooked in front of your guests</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1664463761167-ad704d263da6?w=900&q=75&auto=format&fit=crop" alt="Cooked over open fire" decoding="async"><figcaption><span>Live Stations</span>Cooked over open fire<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1763219805214-91fa634e6006?w=900&q=75&auto=format&fit=crop" alt="Fresh off the griddle" decoding="async"><figcaption><span>Live Stations</span>Fresh off the griddle<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1728395235153-5999948803cb?w=900&q=75&auto=format&fit=crop" alt="A station set for service" decoding="async"><figcaption><span>Live Stations</span>A station set for service<em>3 / 3</em></figcaption></figure></div></div><span class="bcap" aria-hidden="true">Live Stations</span></div>
+      <div class="bframe"><div class="book" id="book2"><div class="leaf"><div class="pgc bcov"><div class="bci"><span class="bno">03</span><b>Finger<br>Foods</b><i>Made for mingling</i><span class="bsw">Swipe to turn <span aria-hidden="true">⟵</span></span></div></div></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1651763087839-4221cf6e30a7?w=900&q=75&auto=format&fit=crop" alt="Canapés by the tray" decoding="async"><figcaption><span>Finger Foods</span>Canapés by the tray<em>1 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1650847897525-64244fc9f8df?w=900&q=75&auto=format&fit=crop" alt="Vol-au-vents, still warm" decoding="async"><figcaption><span>Finger Foods</span>Vol-au-vents, still warm<em>2 / 3</em></figcaption></figure></div><div class="leaf"><figure class="pgc"><img src="https://images.unsplash.com/photo-1603798125683-c3a62f748b62?w=900&q=75&auto=format&fit=crop" alt="Skewers for mingling" decoding="async"><figcaption><span>Finger Foods</span>Skewers for mingling<em>3 / 3</em></figcaption></figure></div></div></div>
       <div class="bfoot"><span class="bdots" id="bd2" aria-hidden="true"></span></div>
-      <p class="d">Chefs cooking fresh in front of your guests, theatre and flavour in one.</p>
+      <p class="d">Bite-sized canapés and appetizers, made for mingling, networking and celebrating.</p>
     </article>
   </section>
 
@@ -313,7 +314,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
         <div class="pl2 occ" role="radiogroup" aria-label="Occasion">
           <label><input type="radio" name="tev" value="0" checked><span>Corporate</span></label>
           <label><input type="radio" name="tev" value="1"><span>Wedding</span></label>
-          <label><input type="radio" name="tev" value="2"><span>Other occasion</span></label>
+          <label><input type="radio" name="tev" value="2"><span>Private events</span></label>
         </div></div>
       <div style="display:flex;flex-direction:column;gap:2px"><label class="lab" for="tg">How many guests?</label><span class="gnum" id="tgo">150</span><input id="tg" type="range" min="30" max="1000" step="10" value="150" style="width:100%;height:32px;accent-color:#FDF2CE"></div>
       <div style="display:flex;flex-direction:column;gap:8px"><span class="lab">Which services?</span>
@@ -323,7 +324,7 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
           <label><input type="checkbox" name="tsv" value="Live Stations"><span>Live Stations</span></label>
         </div></div>
       <div class="like"><img id="tli" data-pic="buffet" data-w="640" alt=""><div><div class="lab" style="color:#E8A48B">Events like yours</div><div id="tlt" style="font-size:15px">Corporate teams like Safe, Zammit and El Adl Group</div></div></div>
-      <div class="fl"><label class="lab">Name<input id="tn" autocomplete="name"></label><label class="lab">Phone<input id="tp" type="tel" autocomplete="tel"></label></div>
+      <div class="fl"><label class="lab">Name<input id="tn" autocomplete="name"></label><label class="lab" id="tcw">Company name<input id="tc" autocomplete="organization"></label><label class="lab">Phone<input id="tp" type="tel" autocomplete="tel"></label><label class="lab dtw">Event date<span class="dtv" id="tdv">YYYY / MM / DD</span><input id="td" type="date" aria-label="Event date"></label></div>
       <p class="err" id="te" role="alert" style="margin:0"></p>
       <button class="btnc" type="submit" style="min-height:54px;font-size:16px">Send my request</button>
     </form>
@@ -480,8 +481,8 @@ $$('#tm .rv').forEach(el => rio.observe(el));
 const G = window.GUESTS = [['Niche Magazine','“It was a very good iftar in Ramadan.”','Nady Ghaly, CEO','logos/niche.png'],['Redrock International','Event story coming soon.','','logos/redrock.png'],['Safe','“The food was wonderful, we enjoyed it a lot.”','Sara Aziz, CEO','logos/safe.png'],['Zammit','A Ramadan iftar on one long table, served from chafing dishes.','Open Buffet','logos/zammit.svg'],['El Adl Group','“The food was so good and delicious.”','Medhat El Adl, Founder','logos/eladl.png'],['Cairo English School','“The food was out of this world.”','Dan Col, School Director','logos/ces.png'],['Midar','Event story coming soon.','','logos/midar.png']];
 const GO = [4,0,2,3,5,6,1];
 $('#gcards').innerHTML = GO.map(i => { const [n,st,m,src] = G[i]; return `<article class="gcard"><div class="gl"><img src="${src}" alt="${n} logo" loading="lazy"></div><div><b>${n}</b><p>${st}</p>${m ? `<i>${m}</i>` : ''}</div></article>`; }).join('');
-$('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') + `<em id="gnum">01 / 0${GO.length}</em>`;
-$('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); $('#gnum').textContent = `0${k+1} / 0${GO.length}`; }, {passive:true});
+$('#gbar').innerHTML = GO.map((_, k) => `<span${k ? '' : ' class="on"'}></span>`).join('') ;
+$('#gcards').addEventListener('scroll', () => { const c = $('#gcards'), w = c.firstElementChild.offsetWidth + 14, k = Math.min(GO.length - 1, Math.round(c.scrollLeft / w)); $$('#gbar span').forEach((x, j) => x.classList.toggle('on', j === k)); }, {passive:true});
 const sv = $('#steakv'); if (sv) { sv.muted = true; sv.defaultMuted = true; sv.setAttribute('muted', ''); sv.setAttribute('playsinline', '');
   const tryPlay = () => { if (sv.paused) { const pr = sv.play(); if (pr) pr.catch(() => {}); } };
   const gestures = ['touchend','click','pointerup','keydown']; const onGesture = () => tryPlay();
@@ -512,7 +513,7 @@ $$('.book').forEach((el, k) => { const L = [...el.children], n = L.length, dots 
     else { if (a > -135 || v > .35){ set(l, 0); idx--; } else set(l, -180); } mark(); };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); });
 /* words light up */
-const wr = $('#wr'); wr.innerHTML = wr.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = [...wr.children];
+const wr = $('#wr'); [...wr.children].forEach(p => p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ')); const words = [...wr.querySelectorAll('span')];
 /* scroll-driven effects */
 const xfs = $$('.xf'), frs = $$('#tm .fr');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
@@ -543,14 +544,16 @@ addEventListener('resize', frame); frame();
 /* quote */
 const LIKE = [['buffet','Corporate teams like Safe, Zammit and El Adl Group'],['cover','Celebrations, from proposals to weddings'],['event','Birthdays, gatherings and private dinners']];
 $('#tg').oninput = () => $('#tgo').textContent = $('#tg').value;
-$$('input[name=tev]').forEach(r => r.onchange = () => { const l = LIKE[+r.value]; $('#tlt').textContent = l[1]; const im = $('#tli'); im.dataset.pic = l[0]; im.removeAttribute('alt'); setPic(im); });
+const upCo = () => { const no = +($('input[name=tev]:checked') || {}).value !== 0; $('#tcw').hidden = no; $('.fl').classList.toggle('noco', no); }; upCo();
+$('#td').min = new Date().toISOString().slice(0,10); const upD = () => { const v = $('#td').value; $('#tdv').textContent = v ? v.replace(/-/g, ' / ') : 'YYYY / MM / DD'; $('#tdv').classList.toggle('empty', !v); }; upD(); $('#td').addEventListener('input', upD); $('#td').addEventListener('change', upD);
+$$('input[name=tev]').forEach(r => r.onchange = () => { upCo(); const l = LIKE[+r.value]; $('#tlt').textContent = l[1]; const im = $('#tli'); im.dataset.pic = l[0]; im.removeAttribute('alt'); setPic(im); });
 $('#tq').onsubmit = e => { e.preventDefault(); const sv = $$('input[name=tsv]:checked').map(i => i.value); let m = '';
   if (!$('#tn').value.trim()) m = 'Please add your name.'; else if ($('#tp').value.replace(/\D/g, '').length < 8) m = 'Please add a phone number we can reach.'; else if (!sv.length) m = 'Choose at least one service.';
   $('#te').textContent = m; if (m) return;
-  const ev = ['Corporate event','Wedding','Other occasion'][+$('input[name=tev]:checked').value];
-  $('#tthxt').textContent = `${ev} for ${$('#tg').value} guests, with ${sv.join(', ')}. Fady's team will call you within 24 hours.`;
+  const evI = +$('input[name=tev]:checked').value; if (evI === 0 && !$('#tc').value.trim()){ $('#te').textContent = 'Please add your company name.'; return; } const ev = ['Corporate event','Wedding','Private event'][evI]; const dt = $('#td').value ? ' on ' + $('#td').value.replace(/-/g, ' / ') : '';
+  $('#tthxt').textContent = `${ev}${evI === 0 ? ' for ' + $('#tc').value.trim() : ''}${dt}, ${$('#tg').value} guests, with ${sv.join(', ')}. Fady's team will call you within 24 hours.`;
   $('#tq').hidden = true; $('#tthx').hidden = false; };
-['#tn','#tp'].forEach(s => $(s).oninput = () => $('#te').textContent = '');
+['#tn','#tp','#tc'].forEach(s => $(s).oninput = () => $('#te').textContent = '');
 $('#tagain').onclick = () => { $('#tq').hidden = false; $('#tthx').hidden = true; };
 /* desktop guest panel */
 window.showGuest = i => { const g = G[i]; $('#gname').textContent = g[0]; $('#gstory').textContent = g[1]; $('#gmeta').textContent = g[2];
