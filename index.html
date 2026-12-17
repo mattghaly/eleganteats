@@ -294,15 +294,6 @@ input[type=range]{width:100%;accent-color:var(--cream);height:32px}
     </article>
   </section>
 
-  <section class="xf" id="x2" aria-label="Our events" data-zoom="0">
-    <div class="xs">
-      <div class="xq"><p>“From the first plate to the last guest.”</p></div>
-      <div class="xb"></div>
-      <span class="xcap">From our events</span>
-      <div class="xw"><img src="media/events.jpg" alt="Croissants and breads laid out for an event" decoding="async"><div class="shade"></div></div>
-      <div class="xt"><p class="kick">From our events</p><h2>Set, served <em>and remembered.</em></h2><a class="btno" style="align-self:flex-start" href="https://www.instagram.com/eleganteats.catering/">More on Instagram</a></div>
-    </div>
-  </section>
 
 
   <section id="c5" aria-label="Get a quote">
@@ -586,7 +577,7 @@ function openPanel(k){ document.body.classList.add('po'); $$('.panel').forEach(p
 function closePanels(){ document.body.classList.remove('po'); $$('.panel').forEach(p => p.classList.remove('open')); $$('.dock button').forEach(b => b.classList.remove('on')); current = null; }
 $$('.panel .x').forEach(b => b.onclick = () => window.goHome ? window.goHome() : closePanels());
 $$('[data-go]').forEach(b => b.onclick = () => {
-  if (mobile()) { const C = {services:'c2', menu:'c2', gallery:'x2', about:'x1', guests:'c3', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'x1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
+  if (mobile()) { const C = {services:'c2', menu:'c2', gallery:'c2', about:'x1', guests:'c3', reviews:'c3', contact:'c6', quote:'c5'}; const el = document.getElementById(C[b.dataset.go] || 'x1'); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
   if (b.dataset.go === 'guests'){ if (window.goHome) window.goHome(); window.showGuest(4); openPanel('guest'); return; } window.focusOn ? window.focusOn(b.dataset.go) : openPanel(b.dataset.go);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && current && window.goHome) window.goHome(); });
