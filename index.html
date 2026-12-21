@@ -783,5 +783,60 @@ if (intro.isConnected) introReady(); else startCam();
 }
 }
 </script>
+<!-- PREVIEW: subtle jelly effects, phone view only. Self-contained: delete this style and script to remove them. -->
+<style>
+@media (max-width:760px){html:not(.f3d) #tgo{align-self:flex-start;width:max-content;transform-origin:0 70%}}
+</style>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const phone = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+const on = () => phone.matches && !calm.matches && !document.documentElement.classList.contains('f3d');
+/* a wobble written out as keyframes, so the browser can run it off the main thread */
+const N = 30, frames = (curve, to) => Array.from({length:N + 1}, (_, i) => ({transform:i === N ? 'none' : to(curve(i / N))}));
+const spring = (to, waves = 2.5, damp = 5) => frames(t => Math.exp(-damp * t) * Math.cos(waves * 2 * Math.PI * t), to); /* starts displaced */
+const bounce = (to, waves = 2, damp = 4) => frames(t => Math.exp(-damp * t) * Math.sin(waves * 2 * Math.PI * t), to); /* starts at rest */
+const squash = (x, y) => k => `scale(${(1 + x * k).toFixed(4)},${(1 - y * k).toFixed(4)})`;
+const live = new WeakMap();
+const play = (el, kf, opt) => { const old = live.get(el), a = el.animate(kf, opt); if (old) old.cancel(); live.set(el, a); return a; };
+
+/* 1. buttons: squish under the finger, then spring back */
+$$('.top .qbtn, #tm .btnc').forEach(b => { let down = false; const now = () => ({transform:getComputedStyle(b).transform});
+  b.addEventListener('pointerdown', () => { if (!on()) return; down = true; play(b, [now(), {transform:'scale(1.03,.91)'}], {duration:110, easing:'ease-out', fill:'forwards'}); });
+  b.addEventListener('pointerup', () => { if (!down) return; down = false; const kf = spring(squash(.035, .1)); kf[0] = now(); play(b, kf, {duration:750}); });
+  ['pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { if (!down) return; down = false; play(b, [now(), {transform:'none'}], {duration:180, easing:'ease-out'}); })); });
+
+/* 2. form choices: the one you tap pops and settles */
+$$('#tq .pl2 input').forEach(i => i.addEventListener('change', () => { if (on()) play(i.nextElementSibling, bounce(squash(.07, .12), 2.5), {duration:650}); }));
+
+/* 3. guest number: stretches with the drag, wobbles on release */
+{ const s = $('#tg'), n = $('#tgo'); let last = +s.value, x = 0, timer = 0;
+  const settle = () => { clearTimeout(timer); if (!x) return; const k = x; x = 0; n.style.transform = ''; play(n, spring(squash(k, k * .7), 2.5, 4.5), {duration:750}); };
+  s.addEventListener('input', () => { const v = +s.value, d = Math.abs(v - last); last = v; if (!on()) return;
+    x = Math.min(.14, Math.max(x * .8, .05 + d / 900)); const a = live.get(n); if (a) a.cancel();
+    n.style.transform = squash(x, x * .7)(1); clearTimeout(timer); timer = setTimeout(settle, 180); });
+  ['change', 'pointerup', 'pointercancel', 'touchend'].forEach(ev => s.addEventListener(ev, settle)); }
+
+/* 4. client cards: lean with the swipe, settle softly. The loop runs only while the cards move, on the visible cards only */
+{ const box = $('#gcards'), cards = [...box.children].map(c => [...c.children]); let run = false, px = 0, pt = 0, w = 1, lean = 0, vel = 0, still = 0, shown = [];
+  const step = t => { const dt = Math.min(32, Math.max(1, t - pt)), left = box.scrollLeft, v = (left - px) / dt, h = dt / 1000; px = left; pt = t;
+    const target = Math.max(-4, Math.min(4, v * 2.2)); vel += ((target - lean) * 190 - vel * 15) * h; lean += vel * h;
+    still = Math.abs(v) < .01 && Math.abs(lean) < .03 && Math.abs(vel) < .3 ? still + 1 : 0;
+    if (!on() || still > 6){ shown.forEach(e => e.style.transform = ''); shown = []; lean = vel = 0; run = false; return; }
+    const i = Math.max(0, Math.floor(left / w)), near = cards.slice(i, i + 3).flat(), m = `skewX(${lean.toFixed(2)}deg)`;
+    shown.forEach(e => { if (!near.includes(e)) e.style.transform = ''; }); near.forEach(e => e.style.transform = m); shown = near; requestAnimationFrame(step); };
+  box.addEventListener('scroll', () => { if (run || !on()) return; run = true; still = 0; px = box.scrollLeft; pt = performance.now(); w = box.firstElementChild.offsetWidth + 14; requestAnimationFrame(step); }, {passive:true}); }
+
+/* 5. books: a small bounce once the last moving page has landed */
+$$('#tm .book').forEach(b => b.addEventListener('transitionend', e => { if (!on() || e.propertyName !== 'transform' || !e.target.classList.contains('leaf')) return;
+  if (b.getAnimations && b.getAnimations({subtree:true}).some(a => a.transitionProperty === 'transform' && a.playState === 'running')) return;
+  play(b.parentElement, bounce(squash(.018, .024)), {duration:650}); }));
+
+/* 6. the bill: drops in once with one gentle wobble */
+{ const f = $('#c6 .folder'), io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); if (!on()) return;
+    f.animate([{opacity:0}, {opacity:1}], {duration:260, easing:'ease-out'});
+    play(f, spring(k => `translateY(${(-44 * k).toFixed(2)}px) rotate(${(-1.6 * k).toFixed(3)}deg)`, 1.5, 4.5), {duration:1100}); }, {threshold:.18}); io.observe(f); }
+}
+</script>
 </body>
 </html>
