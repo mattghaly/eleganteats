@@ -46,11 +46,6 @@ html,body,.panel,.gcards{scrollbar-width:none}html::-webkit-scrollbar,body::-web
 <link rel="stylesheet" href="liquid/phone.css" media="(max-width:760px)">
 <script>Object.assign(document.documentElement.dataset, {jellyMedia:'(max-width:760px)', jellySnap:'off', jellySmooth:'off'})</script>
 <script src="liquid/jelly.min.js"></script>
-<script>/* the photo's scroll animation is measured again whenever the page's height settles, so it always opens small */
-addEventListener('DOMContentLoaded', () => { const x = document.querySelector('#x1'); if (!x || !matchMedia('(max-width:760px)').matches) return; let h = 0, id;
-  const again = () => { if (document.body.offsetHeight === h) return; h = document.body.offsetHeight; x.style.viewTimelineName = 'none'; x.offsetHeight; x.style.viewTimelineName = ''; };
-  new ResizeObserver(() => { clearTimeout(id); id = setTimeout(again, 150); }).observe(document.body); addEventListener('load', () => setTimeout(again, 200)); });
-</script>
 </head>
 <body>
 

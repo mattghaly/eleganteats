@@ -54,3 +54,5 @@ html[data-jelly-mode=live] .btnc[data-jelly][data-jelly-state=empty]{opacity:1;b
 /* words inside a filled object appear softly once the liquid has settled */
 @keyframes lqink{from{color:var(--jelly-color)}}@keyframes lqshow{from{opacity:0}}
 [data-jelly-type=fill].is-jelly,.wr p.is-jelly span{animation:lqink .4s ease}.rcpt.is-jelly>*,.wr p.is-jelly::before{animation:lqshow .45s ease}
+/* the photo that grows: tied to the first 60% of a screen of scrolling, whatever the page's height is */
+@supports (animation-timeline:scroll()){html #x1 :is(.xw,.xw video,.xb,.xcap,.shade,.xq,.hint2,.xt){animation-timeline:scroll(root block);animation-range:0px 60svh}}
