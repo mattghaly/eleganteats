@@ -1,0 +1,374 @@
+/*
+ * The jelly's CSS. Plain CSS, no framework. Import it unlayered, after jelly-tokens.css (the brand's colours).
+ */
+[data-jelly-source] {
+  fill: var(--jelly-color);
+}
+.story-rail button,
+.story-bar button {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.story-rail :is(ol, li),
+.story-bar :is(ol, li) {
+  list-style: none;
+  margin: 0;
+}
+.story-rail ol {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ the jelly (engine README) */
+
+.jelly-layer {
+  position: fixed;
+  inset: 0;
+  color: var(--jelly-color); /* the canvas paints with this */
+  pointer-events: none;
+  z-index: 40; /* above content, below the header (z-50) */
+}
+html:not([data-jelly-mode='live']) .jelly-layer {
+  display: none;
+}
+
+/*
+ * A station shows its jelly-coloured state when the live engine has handed off to it (.is-jelly),
+ * and always when there is no live engine (reduced motion, Save-Data, Pause motion, no JS).
+ */
+:is([data-jelly-type='text'], [data-jelly-type='glyph']) {
+  color: var(--jelly-base, var(--jelly-text));
+}
+/* Text targets cross-fade during the last 5% of the morph (engine sets --jelly-mix 0…1). */
+[data-jelly-type='text'].is-jelly-fading {
+  color: color-mix(in srgb, var(--jelly-color) calc(var(--jelly-mix, 0) * 100%), var(--jelly-base, var(--jelly-text)));
+}
+html:not([data-jelly-mode='live']) [data-jelly],
+[data-jelly].is-jelly,
+[data-jelly-static] {
+  --frame: var(--jelly-color);
+  &:is([data-jelly-type='text'], [data-jelly-type='glyph']) {
+    color: var(--jelly-color);
+  }
+}
+[data-jelly-type='fill'] {
+  background-color: var(--fill-base, var(--jelly-raised));
+}
+html:not([data-jelly-mode='live']) [data-jelly-type='fill'],
+[data-jelly-type='fill'].is-jelly,
+[data-jelly-static][data-jelly-type='fill'] {
+  background-color: var(--jelly-color);
+  &,
+  & * {
+    color: var(--jelly-on-color); /* set --jelly-on-color so this stays readable */
+  }
+}
+
+/* Soft corners on fills; the jelly's roundRect uses the same --round (data-jelly-radius). */
+.jelly-round {
+  border-radius: var(--round, 8px);
+}
+
+/*
+ * Outline frame (services, upload): a --stroke border on a pseudo-element, so the inner corner radius is
+ * --round − --stroke, exactly as the jelly's frameRing() draws it (data-jelly-radius, data-jelly-stroke).
+ * Grey line until the liquid hands off (--frame turns jelly-coloured).
+ */
+/* --round is not declared here: this rule is unlayered and would beat the [--round:12px] utility. */
+.jelly-frame {
+  --stroke: 3px;
+  position: relative;
+  border-radius: var(--round, 0px);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: var(--stroke) solid var(--frame, var(--jelly-line));
+    border-radius: var(--round, 0px);
+  }
+}
+
+/* Hold animations reveal items one by one while live; without the engine everything is simply shown. */
+html[data-jelly-mode='live'] [data-jelly-section] .reveal {
+  transition:
+    opacity var(--jelly-dur) var(--jelly-ease),
+    translate var(--jelly-dur) var(--jelly-ease);
+  &:not([data-shown]) {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+/* ------------------------------------------------------------------ home stations */
+
+/* No transitions while the engine reads boxes (they must be final, not mid-animation). */
+html.jelly-measuring *,
+html.jelly-measuring *::before {
+  transition: none !important;
+}
+
+/* Logo stations: the marked logo path leaves an empty slot while the liquid is away from it. */
+html[data-jelly-mode='live'] [data-jelly-type='rest']:not(.is-jelly) path[data-jelly-source] {
+  opacity: 0;
+}
+
+/* A revealed item that receives keyboard focus is always shown. */
+.reveal:focus-within {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+/*
+ * Stream (v3): objects are made by the liquid. Before it arrives (state "empty") a station's object is not
+ * there: fills and frames are invisible, glyphs transparent. While held ("filled", .is-jelly) it is jelly-coloured.
+ * After the liquid leaves ("done") it stays in its normal colours. Opacity keeps it in the accessibility tree.
+ */
+html[data-jelly-mode='live'] [data-jelly-state='empty'][data-jelly-type='fill'] {
+  opacity: 0;
+}
+html[data-jelly-mode='live'] [data-jelly-state='empty'][data-jelly-type='outline'] {
+  --frame: transparent;
+}
+html[data-jelly-mode='live'] [data-jelly-state='empty'][data-jelly-type='glyph'] {
+  color: transparent;
+}
+
+/* Reading stops (v3): a station's section sticks while the liquid forms and holds (Stop.tsx). */
+:root {
+  --stop: 55svh;
+}
+@media (max-width: 767px) {
+  :root {
+    --stop: 50svh;
+  }
+}
+[data-jelly-spacer] {
+  display: none;
+}
+html[data-jelly-mode='live'] [data-jelly-wrap] > [data-jelly-section] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+html[data-jelly-mode='live'] [data-jelly-spacer] {
+  display: block;
+  height: calc(var(--holds, 1) * var(--stop));
+}
+
+/*
+ * Story rail (home): the chapters on the start side, always readable. The line fills with reading progress;
+ * the current chapter is white and slightly larger; passed ones keep a white point. White and grey only:
+ * jelly-coloured belongs to the liquid.
+ */
+.story-rail {
+  position: fixed;
+  inset-inline-start: 28px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 45;
+  & ol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+.story-rail-line {
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 17px;
+  bottom: 17px;
+  width: 1px;
+  background: var(--jelly-line);
+  & > span {
+    display: block;
+    width: 1px;
+    height: calc(var(--rail-progress, 0) * 100%);
+    background: var(--jelly-text);
+  }
+}
+.story-rail-point {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+  padding-inline-end: 8px;
+  cursor: pointer;
+  text-align: start;
+}
+.story-rail-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--jelly-muted);
+  background: var(--jelly-bg);
+  transition:
+    background-color var(--jelly-dur) var(--jelly-ease),
+    border-color var(--jelly-dur) var(--jelly-ease),
+    scale var(--jelly-dur) var(--jelly-ease);
+}
+.story-rail-label {
+  font-family: var(--jelly-font);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--jelly-muted);
+  transition: color var(--jelly-dur) var(--jelly-ease);
+}
+html[lang='ar'] :is(.story-rail-label, .story-bar) {
+  font-family: var(--jelly-font-ar);
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[lang='ar'] .story-rail-label {
+  font-size: 14px;
+}
+.story-rail-point[data-passed] .story-rail-dot {
+  border-color: var(--jelly-text);
+}
+.story-rail-point[aria-current='step'] {
+  & .story-rail-dot {
+    background: var(--jelly-text);
+    border-color: var(--jelly-text);
+    scale: 1.3;
+  }
+  & .story-rail-label {
+    color: var(--jelly-text);
+  }
+}
+.story-rail-point:hover .story-rail-label,
+.story-rail-point:focus-visible .story-rail-label {
+  color: var(--jelly-text);
+}
+
+/* Room for the rail: give story content the class .jelly-shell and it clears the rail on wide screens. */
+@media (min-width: 1024px) {
+  body:has(.story-rail) .jelly-shell {
+    padding-inline-start: max(32px, calc(220px - max(0px, (100vw - 1264px) / 2)));
+  }
+}
+
+/* Below 1024px the rail becomes a chapter bar under the header. */
+.story-bar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .story-rail {
+    display: none;
+  }
+  .story-bar {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: var(--jelly-header-h);
+    z-index: 45;
+    background: color-mix(in srgb, var(--jelly-bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--jelly-line);
+    font-family: var(--jelly-font);
+    font-size: 13px;
+    font-weight: 500;
+    & summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding-inline: 16px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--jelly-text);
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+    & ol {
+      padding: 4px 16px 12px;
+    }
+    & li button {
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      min-height: 40px;
+      color: var(--jelly-muted);
+      text-align: start;
+    }
+    & li button[aria-current='step'] {
+      color: var(--jelly-text);
+      & .story-rail-dot {
+        background: var(--jelly-text);
+        border-color: var(--jelly-text);
+      }
+    }
+  }
+  .story-bar-step {
+    color: var(--jelly-muted);
+  }
+  .story-bar-chevron {
+    margin-inline-start: auto;
+    width: 8px;
+    height: 8px;
+    border-inline-end: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -2px;
+    transition: rotate var(--jelly-dur) var(--jelly-ease);
+  }
+  .story-bar[open] .story-bar-chevron {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+  .story-bar-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    & > span {
+      display: block;
+      height: 1px;
+      width: calc(var(--rail-progress, 0) * 100%);
+      background: var(--jelly-text);
+    }
+  }
+  /* The story's sections clear the bar. */
+  body:has(.story-bar) main [data-jelly-section] {
+    padding-top: calc(var(--jelly-header-h) + 56px);
+  }
+}
+
+/* Outline parts that light in order during the hold (how it works, steps): grey until lit, while live. */
+html[data-jelly-mode='live'] [data-jelly] > .lit-part:not([data-lit]) {
+  color: var(--jelly-muted);
+}
+.lit-part {
+  transition: color var(--jelly-dur) var(--jelly-ease);
+}
+
+/* Screen-reader-only text (StoryRail uses it; Tailwind projects already have this class). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,40 @@
+/* Phone view only (loaded with media max-width:760px). The liquid scroll: colours, stations and layout. */
+:root{--jelly-color:#FDF2CE;--jelly-on-color:#354E30;--jelly-bg:#1C2B1A;--jelly-text:#FDF2CE;--jelly-muted:#E3D9B4;--jelly-line:rgba(253,242,206,.35);--jelly-raised:transparent;--jelly-header-h:64px;--jelly-font:'Inter',sans-serif;--jelly-ease:cubic-bezier(.7,0,.2,1);--jelly-dur:300ms}
+/* page fixes */
+#intro{z-index:60}html:not(.f3d) .top{z-index:50}
+.lq{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:76px 24px 36px;box-sizing:border-box}
+#c2.sec{padding:0!important}
+/* the EE monogram, alone between the top bar and the photo; the liquid pours out of it */
+.seal{--w:56px;position:absolute;left:50%;top:calc((58px + 21svh) / 2 - var(--w) * .45);width:var(--w);margin-left:calc(var(--w) / -2);z-index:5;line-height:0}.seal svg{width:100%;height:auto;display:block;overflow:visible}
+@media (max-height:700px){.seal{--w:42px}#c2 article:first-of-type h2+.bframe .book{max-height:44svh}}
+/* clients: square cards; the liquid frames the card in front, not the whole row */
+.gwrap{--cw:min(76vw,300px);position:relative;margin:26px -24px 0}
+.gwrap .gcards{margin:0;padding:0 calc(100% - 24px - var(--cw)) 0 24px;gap:14px}
+.gwrap .gcard{flex:0 0 var(--cw);width:var(--cw);height:var(--cw);min-height:0;padding:20px;gap:12px;border-radius:16px}
+.gwrap .gcard::after{display:block;inset:0;border:1px solid rgba(253,242,206,.28);border-radius:16px}
+.gsq{--round:16px;position:absolute!important;left:24px;top:0;width:var(--cw);height:var(--cw);pointer-events:none;z-index:2}
+.gsq[data-jelly-state=done],.gsq[data-jelly-state=empty]{--frame:transparent!important}
+/* last promise becomes a cream label */
+.wr p[data-jelly]{--round:12px;--fill-base:transparent;padding:14px 18px 14px 42px;margin:4px -8px 0 -18px}.wr p[data-jelly]::before{left:18px;top:calc(14px + .5em)}
+.wr p[data-jelly].is-jelly span{opacity:1}
+/* service books */
+.bk.lq{margin-top:0}.bframe{--round:4px;border-color:transparent}
+.bk .kick{margin:0 0 8px}.bk h2+.bframe{margin-top:26px}
+@media (min-height:701px){.bk .book{max-height:56svh}}
+@media (max-height:700px){.bk .book{max-height:54svh}.bk h2+.bframe .book{max-height:42svh}}
+/* send button: always usable, turns solid when the liquid reaches it and stays that way */
+.gst{--round:14px;margin:4px -10px;padding:14px 14px 8px}.gst[data-jelly-state=empty],.gst[data-jelly-state=done]{--frame:transparent}
+.btnc[data-jelly]{--round:27px;border-radius:27px;box-shadow:inset 0 0 0 1px rgba(253,242,206,.55);color:var(--cream)}
+html[data-jelly-mode=live] .btnc[data-jelly][data-jelly-state=empty]{opacity:1;background:transparent}
+.btnc[data-jelly][data-jelly-state=done],.btnc[data-jelly].is-jelly{background:var(--cream)!important;color:var(--wine)!important}
+/* room for the last pour */
+#c5{padding-bottom:38svh!important}
+/* the bill: one big sheet that the liquid fills completely; a thin outline until then */
+#c6.lq{padding:84px 20px 28px}
+#c6 .folder{width:100%;max-width:420px;padding:0;background:none;border:0;box-shadow:inset 0 0 0 1px rgba(253,242,206,.35);border-radius:18px}
+#c6 .rcpt[data-jelly]{--round:18px;border-radius:18px;background:var(--cream);min-height:58svh;padding:30px 24px 26px;justify-content:space-between;gap:10px}
+#c6 .rcpt a,#c6 .rcpt .li{font-size:16px;min-height:36px}
+/* tap to turn */
+#tm .book{touch-action:manipulation;cursor:pointer}#tm .leaf{will-change:auto}#tm .bcov::after{animation:none}
+#tm .bci .bsw{animation:tapme 1.8s ease-in-out infinite}@keyframes tapme{0%,100%{opacity:.6}50%{opacity:1}}
+.jelly-motion-toggle{min-height:44px;margin-top:8px;border:0;background:none;color:#D9CFA9;font-size:13px;text-decoration:underline;text-underline-offset:3px}
