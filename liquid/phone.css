@@ -16,8 +16,10 @@ html:not(.f3d) .top{z-index:50}
 .lq{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:76px 24px 36px;box-sizing:border-box}
 #c2.sec{padding:0!important}
 /* the EE monogram, alone between the top bar and the photo; the liquid pours out of it */
-.seal{--w:56px;position:absolute;left:50%;top:calc((58px + 21svh) / 2 - var(--w) * .45);width:var(--w);margin-left:calc(var(--w) / -2);z-index:5;line-height:0}.seal svg{width:100%;height:auto;display:block;overflow:visible}
-@media (max-height:700px){.seal{--w:42px}#c2 article:first-of-type h2+.bframe .book{max-height:44svh}}
+.sealbox{--w:56px;position:absolute;inset:0 0 auto;z-index:5;pointer-events:none;height:calc((58px + 21svh) / 2 + 60svh);padding-top:calc((58px + 21svh) / 2 - var(--w) * .45);box-sizing:border-box}
+/* sticky: the phone itself holds the logo still while the page starts to move, until the liquid has taken over */
+.seal{display:block;position:sticky;top:calc((58px + 21svh) / 2 - var(--w) * .45);width:var(--w);margin:0 auto;line-height:0}html.jelly-measuring .seal{position:static}.seal svg{width:100%;height:auto;display:block;overflow:visible}
+@media (max-height:700px){.sealbox{--w:42px}#c2 article:first-of-type h2+.bframe .book{max-height:44svh}}
 /* clients: square cards; the liquid frames the card in front, not the whole row */
 .gwrap{--cw:min(76vw,300px);position:relative;margin:26px -24px 0}
 .gwrap .gcards{margin:0;padding:0 calc(100% - 24px - var(--cw)) 0 24px;gap:14px}
