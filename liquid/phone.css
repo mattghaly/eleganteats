@@ -1,7 +1,18 @@
 /* Phone view only (loaded with media max-width:760px). The liquid scroll: colours, stations and layout. */
 :root{--jelly-color:#FDF2CE;--jelly-on-color:#354E30;--jelly-bg:#1C2B1A;--jelly-text:#FDF2CE;--jelly-muted:#E3D9B4;--jelly-line:rgba(253,242,206,.35);--jelly-raised:transparent;--jelly-header-h:64px;--jelly-font:'Inter',sans-serif;--jelly-ease:cubic-bezier(.7,0,.2,1);--jelly-dur:300ms}
 /* page fixes */
-#intro{z-index:60}html:not(.f3d) .top{z-index:50}
+html #intro{z-index:60}
+/* the monogram waits until the opening animation has lifted, then appears softly */
+.seal{transition:opacity .9s ease .75s}html:has(#intro:not(.up)) .seal{opacity:0}
+/* opening: the two E's glide. Moving, turning and resizing each have their own soft start and landing */
+html #intro .pc{will-change:translate,rotate,scale,opacity;transition:translate 2s cubic-bezier(.6,0,.12,1),scale 2s cubic-bezier(.6,0,.12,1),rotate 1.7s cubic-bezier(.5,0,.2,1) .1s,opacity .9s ease}
+html #intro .p1{transform:none;translate:469.1% 23.3%;scale:1.876 1.774}
+html #intro .p2{transform:none;translate:-163.3% 17.34%;rotate:y 180deg;scale:1.927 1.32}
+html #intro.s2 .pc{transform:none;translate:none;rotate:y 0deg;scale:none}
+html #intro .lg{transition:opacity 1.2s cubic-bezier(.35,0,.25,1) .3s}
+/* the E's stay solid until the rest of the name has fully arrived around them */
+html #intro.s3 .pc{opacity:0;transition:translate 2s cubic-bezier(.6,0,.12,1),scale 2s cubic-bezier(.6,0,.12,1),rotate 1.7s cubic-bezier(.5,0,.2,1) .1s,opacity .25s linear 1.5s}
+html:not(.f3d) .top{z-index:50}
 .lq{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:76px 24px 36px;box-sizing:border-box}
 #c2.sec{padding:0!important}
 /* the EE monogram, alone between the top bar and the photo; the liquid pours out of it */
@@ -38,3 +49,6 @@ html[data-jelly-mode=live] .btnc[data-jelly][data-jelly-state=empty]{opacity:1;b
 #tm .book{touch-action:manipulation;cursor:pointer}#tm .leaf{will-change:auto}#tm .bcov::after{animation:none}
 #tm .bci .bsw{animation:tapme 1.8s ease-in-out infinite}@keyframes tapme{0%,100%{opacity:.6}50%{opacity:1}}
 .jelly-motion-toggle{min-height:44px;margin-top:8px;border:0;background:none;color:#D9CFA9;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+/* words inside a filled object appear softly once the liquid has settled */
+@keyframes lqink{from{color:var(--jelly-color)}}@keyframes lqshow{from{opacity:0}}
+[data-jelly-type=fill].is-jelly,.wr p.is-jelly span{animation:lqink .4s ease}.rcpt.is-jelly>*,.wr p.is-jelly::before{animation:lqshow .45s ease}

@@ -33,8 +33,10 @@
 /* ------------------------------------------------------------------ the jelly (engine README) */
 
 .jelly-layer {
-  position: fixed;
-  inset: 0;
+  position: absolute; /* the engine moves it with the page, or pins it to the screen while a section is held */
+  top: 0;
+  left: 0;
+  will-change: transform;
   color: var(--jelly-color); /* the canvas paints with this */
   pointer-events: none;
   z-index: 40; /* above content, below the header (z-50) */
